@@ -1,0 +1,982 @@
+<title>Manual de Coctelería</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
+<style>
+/* Concepto: manual de escuela de bartender. Hojas de papel beige / barra negra, una portada de color por familia,
+   fichas con tabla de ingredientes con puntos guía y recuadros dorados para todo lo que no es receta original. */
+:root{
+  --paper:#EFE6D3; --card:#F8F2E4; --ink:#141414; --muted:#5E5646; --line:#CDBF9F; --gold:#8A6A25; --goldfill:#B8944A;
+  --m:#0F3D2E; --d:#6B1E2E; --b:#B8944A; --f:#1E3B44; --onm:#F3EBD8; --ond:#F3EBD8; --onb:#141414; --onf:#F3EBD8;
+  --hero:#141414; --heroink:#EFE6D3;
+  --disp:'Playfair Display',Georgia,'Times New Roman',serif; --txt:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141414;--card:#1E1C18;--ink:#EFE6D3;--muted:#ABA28C;--line:#3B362B;--gold:#D4B26A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141414;--card:#1E1C18;--ink:#EFE6D3;--muted:#ABA28C;--line:#3B362B;--gold:#D4B26A;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--paper);color:var(--ink);font-family:var(--txt);font-size:15px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--hero)}
+.in{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4,h5{font-family:var(--disp);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--goldfill);outline-offset:2px}
+
+/* HERO */
+.hero{background:var(--hero);color:var(--heroink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:3rem;border-bottom:3px solid var(--goldfill)}
+.hero .in{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
+.hero .tt{min-width:0}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.hero .eyebrow{color:var(--goldfill)}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:.6rem 0 .9rem;letter-spacing:.01em}
+.hero p.sub{max-width:34rem;color:#CFC6B1;font-size:1rem}
+.hstats{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid #3B362B}
+.hstats div{min-width:0}.hstats b{display:block;font-family:var(--disp);font-size:2rem;color:var(--goldfill);line-height:1}.hstats span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#CFC6B1}
+.art{display:flex;justify-content:center;align-items:flex-end;gap:.7rem;color:var(--goldfill);min-width:0}
+.art svg{display:block;max-width:100%;height:auto}
+
+/* NAV */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hero);border-bottom:1px solid #2c2820}
+.top .in{display:flex;gap:.5rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:.55rem}
+.navl{display:flex;gap:.25rem;overflow-x:auto;min-width:0;scrollbar-width:none}
+.navl a{white-space:nowrap;text-decoration:none;color:#E9DFC6;font-size:.78rem;font-weight:600;padding:.4rem .75rem;border-radius:999px;border:1px solid transparent}
+.navl a:hover,.navl a.on{border-color:var(--goldfill);color:var(--goldfill)}
+.study{display:flex;align-items:center;gap:.5rem;color:#CFC6B1;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.seg{display:flex;border:1px solid #4a4333;border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:.74rem;letter-spacing:0;text-transform:none;background:transparent;color:#E9DFC6;border:0;padding:.38rem .7rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--goldfill);color:#141414;font-weight:700}
+
+/* PAGE BLOCKS */
+.pg{padding-block:3rem}
+.pg h2.t{font-size:clamp(1.6rem,4vw,2.3rem);margin:.35rem 0 .8rem}
+.pg .lead{max-width:44rem;color:var(--muted)}
+.pg .eyebrow{color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.6rem}
+.two>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);padding:1.3rem 1.4rem;border-radius:4px}
+.panel h3{font-size:1.2rem;margin-bottom:.6rem}
+.panel ul{margin:.2rem 0 0;padding-left:1.1rem;display:grid;gap:.4rem}
+.panel li{font-size:.9rem}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:1.4rem}
+.legend span{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600}
+.legend i{width:1.1rem;height:1.1rem;border-radius:2px;display:inline-block}
+.sw-m{background:var(--m)}.sw-d{background:var(--d)}.sw-b{background:var(--b)}.sw-f{background:var(--f)}
+.demo{display:flex;flex-direction:column;gap:.8rem;margin-top:1.2rem}
+.orig{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:.14rem .5rem;border-radius:2px}
+.nd{font-style:italic;color:var(--muted)}
+
+/* MAP */
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.6rem}
+.mcell{min-width:0;padding:1.2rem 1.3rem 1.3rem;border-radius:4px}
+.mcell.s-m{background:var(--m);color:var(--onm)}.mcell.s-d{background:var(--d);color:var(--ond)}.mcell.s-b{background:var(--b);color:var(--onb)}.mcell.s-f{background:var(--f);color:var(--onf)}
+.mh{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;border-bottom:1px solid currentColor;padding-bottom:.6rem;margin-bottom:.4rem}
+.mh span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;width:100%}
+.mh b{font-family:var(--disp);font-size:1.35rem}.mh em{font-style:normal;margin-left:auto;font-family:var(--disp);font-size:1.6rem}
+.ms{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-top:.8rem;opacity:.9}
+.mc{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}
+.chip{display:inline-block;text-decoration:none;font-size:.76rem;font-weight:500;padding:.18rem .55rem;border-radius:999px;border:1px solid currentColor;line-height:1.35}
+.chip:hover{background:rgba(255,255,255,.18)}
+.mapnote{font-size:.78rem;color:var(--muted);margin-top:.8rem}
+
+/* SECTION BANDS */
+.sec .band{padding-block:3rem 2.4rem;position:relative;overflow:hidden}
+.s-m .band{background:var(--m);color:var(--onm)}.s-d .band{background:var(--d);color:var(--ond)}.s-b .band{background:var(--b);color:var(--onb)}.s-f .band{background:var(--f);color:var(--onf)}
+.band .in{position:relative}
+.band h2{font-size:clamp(2rem,6vw,3.4rem);margin:.4rem 0 .5rem}
+.band .eyebrow{opacity:.85}
+.bsub{max-width:36rem;opacity:.92}
+.bignum{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:-1.6rem;font-family:var(--disp);font-weight:700;font-size:clamp(9rem,28vw,17rem);line-height:1;opacity:.14;pointer-events:none}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--goldfill)}
+.s-b .band::after{background:#141414}
+.sec .body{padding-block:1.4rem 3rem}
+h3.sub{font-size:1.25rem;margin:2.2rem 0 1rem;display:flex;align-items:center;gap:.7rem;color:var(--ink)}
+h3.sub span{font-family:var(--txt);font-size:.72rem;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:.05rem .55rem}
+h3.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:80px}
+.card:target{outline:2px solid var(--goldfill)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;padding:.9rem 1rem .8rem;min-height:5.2rem}
+.s-m .ch{background:var(--m);color:var(--onm)}.s-d .ch{background:var(--d);color:var(--ond)}.s-b .ch{background:var(--b);color:var(--onb)}.s-f .ch{background:var(--f);color:var(--onf)}
+.card[data-sec="m"] .ch{background:var(--m);color:var(--onm)}.card[data-sec="d"] .ch{background:var(--d);color:var(--ond)}.card[data-sec="b"] .ch{background:var(--b);color:var(--onb)}.card[data-sec="f"] .ch{background:var(--f);color:var(--onf)}
+.ch>div{min-width:0}
+.kick{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.85;margin-bottom:.25rem}
+.ch h4{font-size:1.35rem}
+.ctag{display:inline-block;margin-top:.35rem;font-size:.7rem;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 .5rem}
+.gi{width:34px;height:45px;flex:none;color:currentColor}
+.gi.big{width:64px;height:85px;color:var(--gold)}
+.cb{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.75rem;flex:1}
+.ings{display:flex;flex-direction:column;gap:.35rem;border-radius:3px}
+.ing{display:flex;align-items:baseline;gap:.5rem;font-size:.9rem}
+.ing i{flex:1;min-width:.8rem;border-bottom:1px dotted var(--muted);transform:translateY(-.22em);opacity:.7}
+.ing .nm{min-width:0}
+.ing .qty{font-weight:700;white-space:nowrap;text-align:right}
+.meta{margin:0;display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:.6rem;font-size:.82rem}
+.mrow{display:flex;gap:.7rem;padding:.22rem 0}
+.mrow dt{flex:0 0 7.2rem;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold);padding-top:.18rem}
+.mrow dd{margin:0;min-width:0}
+
+/* STUDY MODE */
+body[data-study="qty"] .ings:not(.show) .qty,body[data-study="all"] .ings:not(.show) .nm,body[data-study="all"] .ings:not(.show) .qty{filter:blur(7px);user-select:none}
+body[data-study="qty"] .ings:not(.show),body[data-study="all"] .ings:not(.show){cursor:pointer}
+body[data-study="qty"] .ings:not(.show)::after,body[data-study="all"] .ings:not(.show)::after{content:"Tocá para ver";font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* AIDS */
+.aid{margin-top:2.2rem;border:1.5px dashed var(--goldfill);border-radius:4px;padding:1.4rem 1.3rem 1.2rem;position:relative;background:transparent}
+.aidtag{position:absolute;top:-.7rem;left:1rem;background:var(--paper);padding:0 .6rem;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.aid h5{font-size:1.1rem;margin-bottom:.5rem}
+.aid p+p{margin-top:.5rem}.aid p{font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.aidbox .chip,.sim .chip,.bar .chip,.dif .chip{border-color:var(--line);color:var(--ink);font-size:.74rem}
+.sim .chip:hover,.bar .chip:hover{background:var(--line)}
+
+/* AYUDAS */
+.ayudas{background:var(--card);border-block:1px solid var(--line)}
+.ay{margin-top:2.6rem}
+.ay h3{font-size:1.5rem;margin-bottom:.4rem}
+.ay .lead{margin-bottom:1.2rem}
+.simgrid,.tecgrid,.tipgrid,.difgrid,.glgrid{display:grid;gap:1rem}
+.simgrid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.sim{min-width:0;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--goldfill);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;border-radius:3px}
+.sim.s-m{border-top-color:var(--m)}.sim.s-d{border-top-color:var(--d)}.sim.s-b{border-top-color:var(--b)}.sim.s-f{border-top-color:var(--f)}
+.sim h5{font-size:1.05rem}
+.formula{font-size:.8rem;font-weight:600;background:var(--card);padding:.5rem .65rem;border-left:3px solid var(--goldfill)}
+.sim p{font-size:.86rem}
+.bars{display:grid;gap:.4rem}
+.bar{background:var(--paper);border:1px solid var(--line);border-radius:3px}
+.bar summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(120px,190px) 1fr 2.4rem;gap:.8rem;align-items:center;padding:.55rem .8rem}
+.bar summary::-webkit-details-marker{display:none}
+.bn{font-weight:600;font-size:.88rem;min-width:0}
+.bt{height:12px;background:var(--line);border-radius:2px;overflow:hidden}
+.bf{display:block;height:100%;background:var(--d)}
+.bv{font-family:var(--disp);font-size:1.15rem;text-align:right}
+.bar .chips{padding:.2rem .8rem .8rem}
+.tecgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tec,.tip,.dif{min-width:0;background:var(--paper);border:1px solid var(--line);padding:1rem 1.1rem;border-radius:3px}
+.tec h5{font-size:1.1rem;margin-bottom:.4rem}.tec p{font-size:.86rem}.tec .where{margin-top:.6rem;font-size:.74rem;color:var(--muted);font-weight:600}
+.tipgrid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.tip span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.tip h5{font-size:1.1rem;margin:.25rem 0 .4rem}.tip p{font-size:.86rem}
+.difgrid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.vs{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin-bottom:.55rem}
+.vs b{font-family:var(--disp);font-size:1.02rem}.vs span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;border:1px solid var(--gold);border-radius:999px;padding:0 .45rem}
+.dif p{font-size:.86rem}
+
+/* REPASO */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:3px;margin-top:1rem}
+table.cmp{border-collapse:collapse;width:100%;min-width:820px;font-size:.82rem}
+.cmp th,.cmp td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:var(--ink);color:var(--paper);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;position:sticky;top:0}
+.cmp tbody th{font-family:var(--disp);font-size:.95rem;white-space:nowrap}
+.cmp tbody th a{text-decoration:none}
+.cmp tr.grp td{font-family:var(--disp);font-size:1rem;font-weight:700;padding:.5rem .7rem}
+.cmp tr.grp.s-m td{background:var(--m);color:var(--onm)}.cmp tr.grp.s-d td{background:var(--d);color:var(--ond)}.cmp tr.grp.s-b td{background:var(--b);color:var(--onb)}.cmp tr.grp.s-f td{background:var(--f);color:var(--onf)}
+.glgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.gl{min-width:0;background:var(--card);border:1px solid var(--line);padding:1rem 1.1rem;border-radius:3px;display:flex;flex-direction:column;gap:.35rem}
+.gl h5{font-size:1.1rem}.cnt{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold)}.gn{font-size:.8rem;color:var(--muted)}
+.icat{margin-top:1.2rem}.icat h5{font-size:1.1rem;margin-bottom:.5rem}
+.ichip{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--card);padding:.2rem .6rem;border-radius:999px;font-size:.82rem;font-weight:500}
+.ichip em{font-style:normal;font-size:.7rem;font-weight:700;color:var(--gold)}
+.note{font-size:.8rem;color:var(--muted);margin-top:.8rem}
+.btn{font:inherit;font-size:.82rem;font-weight:600;background:var(--ink);color:var(--paper);border:0;padding:.55rem 1rem;border-radius:3px;cursor:pointer}
+.qctl{margin:1rem 0 .4rem}
+.qcat{font-size:1.15rem;margin:1.6rem 0 .6rem;color:var(--gold)}
+.qs{display:grid;gap:.4rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:3px}
+.q summary{cursor:pointer;list-style:none;display:flex;gap:.8rem;align-items:baseline;padding:.7rem .9rem;font-weight:600;font-size:.9rem}
+.q summary::-webkit-details-marker{display:none}
+.qn{font-family:var(--disp);color:var(--gold);min-width:1.6rem}
+.q p{padding:.1rem .9rem .9rem 3.2rem;font-size:.88rem;color:var(--ink)}
+.q[open]{border-color:var(--goldfill)}
+footer{background:var(--hero);color:#CFC6B1;padding-block:2rem;font-size:.8rem}
+
+@media (max-width:760px){
+  .hero .in{grid-template-columns:1fr}.art{justify-content:flex-start}
+  .two,.map{grid-template-columns:1fr}
+  .study{width:100%}.study>span{display:none}.seg{width:100%}.seg button{flex:1}
+  .bar summary{grid-template-columns:1fr 2.2rem;}.bar .bt{grid-column:1 / -1;grid-row:2}
+  .mrow dt{flex-basis:6rem}
+  .q p{padding-left:.9rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="g-facetado" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 L13 56 Q13.4 59 16 59 L32 59 Q34.6 59 35 56 L39 14 Z"/><path d="M9 14 H39"/><path d="M18 18 L19.5 56 M24 18 V56 M30 18 L28.5 56" opacity=".55"/></g></symbol>
+<symbol id="g-largo" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6 L16 57 Q16.3 60 19 60 L29 60 Q31.7 60 32 57 L35 6 Z"/><path d="M14 20 H34" opacity=".55"/><rect x="19" y="30" width="7" height="7" rx="1" opacity=".55"/><rect x="25" y="42" width="7" height="7" rx="1" opacity=".55"/><path d="M27 2 L31 22"/></g></symbol>
+<symbol id="g-coctel" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10 H43 L24 36 Z"/><path d="M12 20 H36" opacity=".55"/><path d="M24 36 V57"/><path d="M14 59 H34"/></g></symbol>
+<symbol id="g-hurricane" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5 C8 13 12 27 20 33 C23 37 21 49 16 58 H32 C27 49 25 37 28 33 C36 27 40 13 34 5 Z"/><path d="M14 5 H34"/><path d="M12 16 H36" opacity=".55"/></g></symbol>
+<symbol id="g-flauta" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4 L18.5 34 Q24 42 29.5 34 L31 4 Z"/><path d="M18 14 H30" opacity=".55"/><path d="M24 40 V57"/><path d="M15 59 H33"/></g></symbol>
+<symbol id="g-ninguno" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round" opacity=".7"><path d="M10 10 H38 L36 58 H12 Z"/></g></symbol>
+</defs></svg>
+
+<header class="hero"><div class="in">
+<div class="tt">
+<p class="eyebrow">Material de estudio · Escuela de bartender</p>
+<h1>Manual de Coctelería</h1>
+<p class="sub">Recetas, técnicas y repaso en un solo lugar. Cada ficha reproduce la receta original. Los recuadros dorados son ayudas para memorizar.</p>
+<div class="hstats"><div><b>65</b><span>Tragos</span></div><div><b>4</b><span>Secciones</span></div><div><b>5</b><span>Cristalerías</span></div></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg width="74" height="99" viewBox="0 0 48 64"><use href="#g-facetado"/></svg>
+<svg width="92" height="123" viewBox="0 0 48 64"><use href="#g-largo"/></svg>
+<svg width="118" height="157" viewBox="0 0 48 64"><use href="#g-coctel"/></svg>
+<svg width="92" height="123" viewBox="0 0 48 64"><use href="#g-hurricane"/></svg>
+<svg width="74" height="99" viewBox="0 0 48 64"><use href="#g-flauta"/></svg>
+</div></div></header>
+
+<nav class="top" aria-label="Secciones"><div class="in">
+<div class="navl"><a href="#machacados" data-go="machacados">Machacados</a><a href="#directos" data-go="directos">Directos</a><a href="#batidos" data-go="batidos">Batidos</a><a href="#frozen" data-go="frozen">Frozen</a><a href="#ayudas" data-go="ayudas">Memorizar</a><a href="#repaso" data-go="repaso">Repaso</a></div>
+<div class="study"><span>Modo estudio</span>
+<div class="seg" role="group" aria-label="Modo estudio">
+<button type="button" data-mode="off" aria-pressed="true">Ver todo</button>
+<button type="button" data-mode="qty" aria-pressed="false">Tapar cantidades</button>
+<button type="button" data-mode="all" aria-pressed="false">Tapar receta</button>
+</div></div></div></nav>
+
+<section class="pg" id="uso"><div class="in">
+<p class="eyebrow">Antes de empezar</p>
+<h2 class="t">Cómo usar este manual</h2>
+<p class="lead">Las fichas respetan tus planillas originales. Lo que agregué para estudiar va aparte, en recuadros con borde dorado punteado.</p>
+<div class="two">
+<div class="panel"><h3>Cómo leerlo</h3><ul>
+<li>Las fichas con la etiqueta <b>Receta original</b> reproducen tus cuatro planillas.</li>
+<li>Los recuadros dorados con <b>Ayuda de estudio</b> son material mío para memorizar, no forman parte de las recetas.</li>
+<li>Cuando un dato no figura en las planillas, dice <b>No indicado en el original</b>.</li>
+<li>Usá el <b>Modo estudio</b> de la barra superior para tapar cantidades o toda la receta y tocar una ficha para destapar.</li>
+</ul></div>
+<div class="panel"><h3>Abreviaturas del original</h3><ul>
+<li><b>oz</b>: onzas. En Machacados, Directos y Batidos la columna se llama «Onzas»; los números sin unidad se muestran tal cual.</li>
+<li><b>cdas / cda</b>: cucharadas.</li>
+<li><b>Completar</b>: figura así en el original, sin cantidad.</li>
+<li><b>Lic</b>: licor.</li>
+<li><b>ANP</b>: aparece en el original sin explicación.</li>
+</ul></div></div>
+<div class="legend"><span><i class="sw-m"></i>Machacados</span><span><i class="sw-d"></i>Directos</span><span><i class="sw-b"></i>Batidos</span><span><i class="sw-f"></i>Frozen</span></div>
+<aside class="aid"><span class="aidtag">Notas de transcripción</span>
+<p>Pasé las planillas a texto limpio. Corregí ortografía y mayúsculas sin tocar ingredientes ni cantidades: Sprote y Sptite figuran como Sprite, «Comoletar» como Completar, «Rojada» como Rodaja, «Twis» como Twist, «hurrican» como hurricane y «sombre» como sobre. En el original no hay procedimiento paso a paso ni hielo, y las recetas de Frozen de la hoja 1 no traen cristalería ni garnish.</p></aside>
+</div></section>
+
+<section class="pg" id="mapa" style="padding-top:0"><div class="in">
+<p class="eyebrow">Mapa</p>
+<h2 class="t">Familias de tragos</h2>
+<p class="lead">Respeta las cuatro secciones de tus planillas y agrupa dentro de cada una según lo que comparten. Tocá un trago para ir a su ficha.</p>
+<div class="map"><div class="mcell s-m"><div class="mh"><span>Sección 1</span><b>Tragos Machacados</b><em>9</em></div><p class="ms">Caipis con lima</p><p class="mc"><a href="#d0" class="chip" data-go="d0">Caipirinha</a><a href="#d1" class="chip" data-go="d1">Caipiroska</a><a href="#d2" class="chip" data-go="d2">Caipirisima</a><a href="#d3" class="chip" data-go="d3">Camparinha</a><a href="#d4" class="chip" data-go="d4">Jaggerinha</a><a href="#d5" class="chip" data-go="d5">Caipigancia</a><a href="#d6" class="chip" data-go="d6">CaipiBu</a></p><p class="ms">Caipis con frutas</p><p class="mc"><a href="#d7" class="chip" data-go="d7">Caipifruta</a><a href="#d8" class="chip" data-go="d8">Caipicitrica</a></p></div><div class="mcell s-d"><div class="mh"><span>Sección 2</span><b>Tragos Directos</b><em>20</em></div><p class="ms">Con cola</p><p class="mc"><a href="#d9" class="chip" data-go="d9">Fernet Cola</a><a href="#d10" class="chip" data-go="d10">Whiscola</a><a href="#d11" class="chip" data-go="d11">Cuba libre</a></p><p class="ms">Con Gancia</p><p class="mc"><a href="#d12" class="chip" data-go="d12">Gancia</a><a href="#d13" class="chip" data-go="d13">Gancia pomelo</a></p><p class="ms">Largos con sour mix y soda o tónica</p><p class="mc"><a href="#d14" class="chip" data-go="d14">Gintonic</a><a href="#d15" class="chip" data-go="d15">Tom Collins</a><a href="#d16" class="chip" data-go="d16">John Collins</a><a href="#d17" class="chip" data-go="d17">Gin Rickey</a></p><p class="ms">Con jugo de naranja</p><p class="mc"><a href="#d18" class="chip" data-go="d18">Atomic Green</a><a href="#d19" class="chip" data-go="d19">After sex</a><a href="#d20" class="chip" data-go="d20">Melónball</a><a href="#d21" class="chip" data-go="d21">Blind Melon</a><a href="#d22" class="chip" data-go="d22">Tequila sunrise</a><a href="#d23" class="chip" data-go="d23">Fuzzy Nevel</a><a href="#d24" class="chip" data-go="d24">Dragón Lady</a><a href="#d25" class="chip" data-go="d25">Destornillador</a></p><p class="ms">Lemonades con Sprite</p><p class="mc"><a href="#d26" class="chip" data-go="d26">Sprite Melon</a><a href="#d27" class="chip" data-go="d27">Electric Lemonade</a><a href="#d28" class="chip" data-go="d28">Scotch Lemonade</a></p></div><div class="mcell s-b"><div class="mh"><span>Sección 3</span><b>Tragos Batidos</b><em>11</em></div><p class="ms">Sour</p><p class="mc"><a href="#d29" class="chip" data-go="d29">Gancia Batido</a></p><p class="ms">Con jugos</p><p class="mc"><a href="#d30" class="chip" data-go="d30">Sex On The Beach</a><a href="#d31" class="chip" data-go="d31">Primavera</a></p><p class="ms">Con piña colada</p><p class="mc"><a href="#d32" class="chip" data-go="d32">Pantera Rosa</a><a href="#d33" class="chip" data-go="d33">Cielito Lindo</a><a href="#d34" class="chip" data-go="d34">Kriptonita</a><a href="#d35" class="chip" data-go="d35">Orgasmo</a><a href="#d36" class="chip" data-go="d36">Samantha</a><a href="#d37" class="chip" data-go="d37">Éxtasis</a></p><p class="ms">Cremosos de postre</p><p class="mc"><a href="#d38" class="chip" data-go="d38">Chacho</a><a href="#d39" class="chip" data-go="d39">Alexander</a></p></div><div class="mcell s-f"><div class="mh"><span>Sección 4</span><b>Tragos Frozen</b><em>25</em></div><p class="ms">Margaritas</p><p class="mc"><a href="#d40" class="chip" data-go="d40">Margarita</a><a href="#d41" class="chip" data-go="d41">Margarita Durazno</a><a href="#d42" class="chip" data-go="d42">Margarita Blue</a></p><p class="ms">Daiquiris y coladas de ron</p><p class="mc"><a href="#d43" class="chip" data-go="d43">Daiquiri de Frutilla</a><a href="#d44" class="chip" data-go="d44">Piña Colada (versión hoja 1)</a><a href="#d45" class="chip" data-go="d45">Daiquiri de Anana</a><a href="#d46" class="chip" data-go="d46">Daiquiri Mix</a></p><p class="ms">Batidas y cremosos</p><p class="mc"><a href="#d47" class="chip" data-go="d47">Capoeira</a><a href="#d48" class="chip" data-go="d48">Batida Tropical</a><a href="#d49" class="chip" data-go="d49">Batida de Platano</a><a href="#d50" class="chip" data-go="d50">Batida de Ananá (versión hoja 1)</a><a href="#d51" class="chip" data-go="d51">Batida de Morango</a><a href="#d52" class="chip" data-go="d52">Capeta</a><a href="#d53" class="chip" data-go="d53">Super Batida</a><a href="#d54" class="chip" data-go="d54">Hula-Hula</a></p><p class="ms">Daiquiris de fruta</p><p class="mc"><a href="#d55" class="chip" data-go="d55">Raspberry Daiquiri</a><a href="#d56" class="chip" data-go="d56">Peach Daiquiri</a><a href="#d57" class="chip" data-go="d57">Strawberry Daiquiri</a><a href="#d58" class="chip" data-go="d58">Basil Daiquiri</a><a href="#d59" class="chip" data-go="d59">Passion Fruit Daiquiri</a></p><p class="ms">Coladas y batidas de la hoja 2</p><p class="mc"><a href="#d60" class="chip" data-go="d60">Piña Colada (versión hoja 2)</a><a href="#d61" class="chip" data-go="d61">Colada de frutilla</a><a href="#d62" class="chip" data-go="d62">Batida de Ananá (versión hoja 2)</a><a href="#d63" class="chip" data-go="d63">Batida de coco</a><a href="#d64" class="chip" data-go="d64">Batida de frutilla</a></p></div></div>
+<p class="mapnote">Agrupación hecha para estudiar. La sección y las subfamilias no cambian las recetas.</p>
+</div></section>
+<section class="sec s-m" id="machacados" data-nav="Machacados">
+<div class="band"><div class="in">
+<span class="bignum" aria-hidden="true">1</span>
+<p class="eyebrow">Sección 1</p><h2>Tragos Machacados</h2>
+<p class="bsub">9 tragos · Caipis: lima, azúcar y almíbar en vaso facetado.</p></div></div>
+<div class="in body"><h3 class="sub">Caipis con lima<span>7</span></h3><div class="grid"><article class="card" id="d0" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con lima</span><h4>Caipirinha</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Caipirinha"><div class="ing"><span class="nm">Lima verde</span><i></i><span class="qty">½</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Cachaça</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Menta (opcional)</span><i></i><span class="qty">5 hojas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d1" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con lima</span><h4>Caipiroska</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Caipiroska"><div class="ing"><span class="nm">Lima verde</span><i></i><span class="qty">½</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Menta (opcional)</span><i></i><span class="qty">5 hojas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d2" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con lima</span><h4>Caipirisima</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Caipirisima"><div class="ing"><span class="nm">Lima verde</span><i></i><span class="qty">½</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Menta (opcional)</span><i></i><span class="qty">5 hojas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d3" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con lima</span><h4>Camparinha</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Camparinha"><div class="ing"><span class="nm">Lima verde</span><i></i><span class="qty">½</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Campari</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Menta (opcional)</span><i></i><span class="qty">5 hojas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d4" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con lima</span><h4>Jaggerinha</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Jaggerinha"><div class="ing"><span class="nm">Lima verde</span><i></i><span class="qty">½</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Jagger</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Menta (opcional)</span><i></i><span class="qty">5 hojas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d5" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con lima</span><h4>Caipigancia</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Caipigancia"><div class="ing"><span class="nm">Lima verde</span><i></i><span class="qty">½</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Gancia</span><i></i><span class="qty">1 ½ oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>La menta no figura en el original de este trago.</dd></div>
+</dl></div></article><article class="card" id="d6" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con lima</span><h4>CaipiBu</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de CaipiBu"><div class="ing"><span class="nm">Lima verde</span><i></i><span class="qty">½</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Malibu</span><i></i><span class="qty">1 ½ oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>La menta no figura en el original de este trago.</dd></div>
+</dl></div></article></div><h3 class="sub">Caipis con frutas<span>2</span></h3><div class="grid"><article class="card" id="d7" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con frutas</span><h4>Caipifruta</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Caipifruta"><div class="ing"><span class="nm">Fruta a elección</span><i></i><span class="qty">½</span></div><div class="ing"><span class="nm">Lima verde</span><i></i><span class="qty">¼</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Menta (opcional)</span><i></i><span class="qty">5 hojas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d8" data-sec="m">
+<header class="ch"><div><span class="kick">Machacado · Caipis con frutas</span><h4>Caipicitrica</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Caipicitrica"><div class="ing"><span class="nm">Limón</span><i></i><span class="qty">¼</span></div><div class="ing"><span class="nm">Pomelo</span><i></i><span class="qty">¼</span></div><div class="ing"><span class="nm">Naranja</span><i></i><span class="qty">¼</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Menta (opcional)</span><i></i><span class="qty">5 hojas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><aside class="aid "><span class="aidtag">Ayuda de estudio · no es parte de la receta original</span><h5>Lo que comparten los Caipis</h5><p>En los 9: azúcar 2 cdas, almíbar 1 oz, bebida base 1 ½ oz y vaso facetado. Cambia solo la bebida (cachaça, vodka, ron, Campari, Jagger, Gancia, Malibu) o el cítrico (Caipifruta y Caipicitrica llevan vodka).</p>
+<p>Menta (opcional) 5 hojas: figura en 7 de los 9. Faltan en Caipigancia y CaipiBu.</p></aside></div></section><section class="sec s-d" id="directos" data-nav="Directos">
+<div class="band"><div class="in">
+<span class="bignum" aria-hidden="true">2</span>
+<p class="eyebrow">Sección 2</p><h2>Tragos Directos</h2>
+<p class="bsub">20 tragos · Base + modificador + algo para completar, en trago largo.</p></div></div>
+<div class="in body"><h3 class="sub">Con cola<span>3</span></h3><div class="grid"><article class="card" id="d9" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con cola</span><h4>Fernet Cola</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Fernet Cola"><div class="ing"><span class="nm">Fernet</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Coca cola</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d10" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con cola</span><h4>Whiscola</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Whiscola"><div class="ing"><span class="nm">Whisky</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Coca cola</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d11" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con cola</span><h4>Cuba libre</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Cuba libre"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Coca cola</span><i></i><span class="qty">Completar</span></div><div class="ing"><span class="nm">Limón</span><i></i><span class="qty">Rodaja</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Rodaja de limón</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><h3 class="sub">Con Gancia<span>2</span></h3><div class="grid"><article class="card" id="d12" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con Gancia</span><h4>Gancia</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Gancia"><div class="ing"><span class="nm">Gancia</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Sour mix (jugo limón)</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Sprite</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d13" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con Gancia</span><h4>Gancia pomelo</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Gancia pomelo"><div class="ing"><span class="nm">Gancia</span><i></i><span class="qty">2</span></div><div class="ing"><span class="nm">Pomelo</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><h3 class="sub">Largos con sour mix y soda o tónica<span>4</span></h3><div class="grid"><article class="card" id="d14" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Largos con sour mix y soda o tónica</span><h4>Gintonic</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Gintonic"><div class="ing"><span class="nm">Gin</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Sour mix (jugo limón)</span><i></i><span class="qty">Dash</span></div><div class="ing"><span class="nm">Tónica</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Piel de limón</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d15" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Largos con sour mix y soda o tónica</span><h4>Tom Collins</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Tom Collins"><div class="ing"><span class="nm">Gin</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Sour mix (jugo limón)</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Soda</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Piel de limón</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d16" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Largos con sour mix y soda o tónica</span><h4>John Collins</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de John Collins"><div class="ing"><span class="nm">Whisky</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Sour mix (jugo limón)</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Soda</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d17" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Largos con sour mix y soda o tónica</span><h4>Gin Rickey</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Gin Rickey"><div class="ing"><span class="nm">Gin</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Sour mix (jugo limón)</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Soda</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><h3 class="sub">Con jugo de naranja<span>8</span></h3><div class="grid"><article class="card" id="d18" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con jugo de naranja</span><h4>Atomic Green</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Atomic Green"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Blue curaçao</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d19" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con jugo de naranja</span><h4>After sex</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de After sex"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Lic Banana</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d20" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con jugo de naranja</span><h4>Melónball</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Melónball"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Lic Melón</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d21" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con jugo de naranja</span><h4>Blind Melon</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Blind Melon"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Lic Melón</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">Completar</span></div><div class="ing"><span class="nm">Granadina</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d22" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con jugo de naranja</span><h4>Tequila sunrise</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Tequila sunrise"><div class="ing"><span class="nm">Tequila</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">Completar</span></div><div class="ing"><span class="nm">Granadina</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Rodaja de naranja</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d23" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con jugo de naranja</span><h4>Fuzzy Nevel</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Fuzzy Nevel"><div class="ing"><span class="nm">Lic Durazno</span><i></i><span class="qty">2</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>La cristalería no figura en el original de este trago.</dd></div>
+</dl></div></article><article class="card" id="d24" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con jugo de naranja</span><h4>Dragón Lady</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Dragón Lady"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Triple sec</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">Completar</span></div><div class="ing"><span class="nm">Granadina</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d25" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Con jugo de naranja</span><h4>Destornillador</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Destornillador"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Destornillador</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Rodaja de naranja</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>El segundo ingrediente figura como «Destornillador» en el original (no dice jugo).</dd></div>
+</dl></div></article></div><h3 class="sub">Lemonades con Sprite<span>3</span></h3><div class="grid"><article class="card" id="d26" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Lemonades con Sprite</span><h4>Sprite Melon</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Sprite Melon"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Lic Melón</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Sour mix (jugo limón)</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Sprite</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d27" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Lemonades con Sprite</span><h4>Electric Lemonade</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Electric Lemonade"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Blue curaçao</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Sour mix (jugo limón)</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Sprite</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d28" data-sec="d">
+<header class="ch"><div><span class="kick">Directo · Lemonades con Sprite</span><h4>Scotch Lemonade</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Scotch Lemonade"><div class="ing"><span class="nm">Whisky</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Triple sec</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Sour mix (jugo limón)</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Sprite</span><i></i><span class="qty">Completar</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><aside class="aid "><span class="aidtag">Ayuda de estudio · no es parte de la receta original</span><h5>Estructura de los Directos</h5><p>La base mide 1½ en 18 de los 20 tragos. Las excepciones son Gancia pomelo (2) y Fuzzy Nevel (Lic Durazno 2). Casi todos se completan con un mixer: gaseosa, soda, tónica o jugo.</p></aside></div></section><section class="sec s-b" id="batidos" data-nav="Batidos">
+<div class="band"><div class="in">
+<span class="bignum" aria-hidden="true">3</span>
+<p class="eyebrow">Sección 3</p><h2>Tragos Batidos</h2>
+<p class="bsub">11 tragos · Piña colada, jugos y cremosos.</p></div></div>
+<div class="in body"><h3 class="sub">Sour<span>1</span></h3><div class="grid"><article class="card" id="d29" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Sour</span><h4>Gancia Batido</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Gancia Batido"><div class="ing"><span class="nm">Gancia</span><i></i><span class="qty">4</span></div><div class="ing"><span class="nm">Sour mix</span><i></i><span class="qty">1</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Facetado</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Rodaja de limón</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><h3 class="sub">Con jugos<span>2</span></h3><div class="grid"><article class="card" id="d30" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Con jugos</span><h4>Sex On The Beach</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Sex On The Beach"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Lic durazno</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">Completar</span></div><div class="ing"><span class="nm">Granadina</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Rodaja de naranja</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d31" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Con jugos</span><h4>Primavera</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Primavera"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Jugo de naranja</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Jugo de pomelo</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Ananá mix</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Frutilla mix</span><i></i><span class="qty">½</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><h3 class="sub">Con piña colada<span>6</span></h3><div class="grid"><article class="card" id="d32" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Con piña colada</span><h4>Pantera Rosa</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Pantera Rosa"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Piña colada</span><i></i><span class="qty">3</span></div><div class="ing"><span class="nm">Granadina</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d33" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Con piña colada</span><h4>Cielito Lindo</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Cielito Lindo"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Piña colada</span><i></i><span class="qty">3</span></div><div class="ing"><span class="nm">Blue curaçao</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d34" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Con piña colada</span><h4>Kriptonita</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Kriptonita"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Piña colada</span><i></i><span class="qty">3</span></div><div class="ing"><span class="nm">Lic Menta</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d35" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Con piña colada</span><h4>Orgasmo</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Orgasmo"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Lic durazno</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Piña colada</span><i></i><span class="qty">2</span></div><div class="ing"><span class="nm">Granadina</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d36" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Con piña colada</span><h4>Samantha</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Samantha"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Lic Banana</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Piña colada</span><i></i><span class="qty">2</span></div><div class="ing"><span class="nm">Granadina</span><i></i><span class="qty">Dash</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d37" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Con piña colada</span><h4>Éxtasis</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Éxtasis"><div class="ing"><span class="nm">Lic kiwi</span><i></i><span class="qty">3 dash</span></div><div class="ing"><span class="nm">Lic durazno</span><i></i><span class="qty">3 dash</span></div><div class="ing"><span class="nm">Lic Frutilla</span><i></i><span class="qty">3 dash</span></div><div class="ing"><span class="nm">Lic Banana</span><i></i><span class="qty">3 dash</span></div><div class="ing"><span class="nm">Piña colada</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Ananá mix</span><i></i><span class="qty">1</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Twist de naranja</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><h3 class="sub">Cremosos de postre<span>2</span></h3><div class="grid"><article class="card" id="d38" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Cremosos de postre</span><h4>Chacho</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Chacho"><div class="ing"><span class="nm">Whisky</span><i></i><span class="qty">1½</span></div><div class="ing"><span class="nm">Lic de chocolate</span><i></i><span class="qty">2</span></div><div class="ing"><span class="nm">Lic de huevo</span><i></i><span class="qty">1½</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article><article class="card" id="d39" data-sec="b">
+<header class="ch"><div><span class="kick">Batido · Cremosos de postre</span><h4>Alexander</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-flauta"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Alexander"><div class="ing"><span class="nm">Café al cognac</span><i></i><span class="qty">2</span></div><div class="ing"><span class="nm">Lic de cacao</span><i></i><span class="qty">1</span></div><div class="ing"><span class="nm">Almíbar</span><i></i><span class="qty">2</span></div><div class="ing"><span class="nm">Crema batida</span><i></i><span class="qty">3 cdas</span></div><div class="ing"><span class="nm">Nuez moscada</span><i></i><span class="qty">Espolvorear</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Copa flauta o hurricane</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Polvo de nuez moscada sobre la base y una rama de canela</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+
+</dl></div></article></div><aside class="aid "><span class="aidtag">Ayuda de estudio · no es parte de la receta original</span><h5>Estructura de los Batidos</h5><p>Vodka 1½ aparece en 7 de los 11 tragos. Pantera Rosa, Cielito Lindo y Kriptonita se distinguen solo por el Dash final.</p></aside></div></section><section class="sec s-f" id="frozen" data-nav="Frozen">
+<div class="band"><div class="in">
+<span class="bignum" aria-hidden="true">4</span>
+<p class="eyebrow">Sección 4</p><h2>Tragos Frozen</h2>
+<p class="bsub">25 tragos · Margaritas, daiquiris, coladas y batidas con pulpa.</p></div></div>
+<div class="in body"><h3 class="sub">Margaritas<span>3</span></h3><div class="grid"><article class="card" id="d40" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Margaritas</span><h4>Margarita</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Margarita"><div class="ing"><span class="nm">Tequila</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Triple Sec</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Sour Mix</span><i></i><span class="qty">1 ½ oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d41" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Margaritas</span><h4>Margarita Durazno</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Margarita Durazno"><div class="ing"><span class="nm">Tequila</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Lic. Durazno</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa Durazno</span><i></i><span class="qty">2 ½ oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d42" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Margaritas</span><h4>Margarita Blue</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Margarita Blue"><div class="ing"><span class="nm">Tequila</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Blue Curaçao</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Sour mix</span><i></i><span class="qty">2 ½ oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article></div><h3 class="sub">Daiquiris y coladas de ron<span>4</span></h3><div class="grid"><article class="card" id="d43" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris y coladas de ron</span><h4>Daiquiri de Frutilla</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Daiquiri de Frutilla"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Licor Frutilla</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa de Frutilla</span><i></i><span class="qty">2 ½ oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d44" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris y coladas de ron</span><h4>Piña Colada</h4><span class="ctag">versión hoja 1</span></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Piña Colada"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Lic. Coco</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa Ananá</span><i></i><span class="qty">2 ½ oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados). Existe otra Piña Colada en la hoja 2.</dd></div>
+</dl></div></article><article class="card" id="d45" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris y coladas de ron</span><h4>Daiquiri de Anana</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Daiquiri de Anana"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Lic. Ananá</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa Ananá</span><i></i><span class="qty">2 ½ oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d46" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris y coladas de ron</span><h4>Daiquiri Mix</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Daiquiri Mix"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Lic. Frutilla</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Lic. Durazno</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa Frutilla</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa Durazno</span><i></i><span class="qty">1 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article></div><h3 class="sub">Batidas y cremosos<span>8</span></h3><div class="grid"><article class="card" id="d47" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Batidas y cremosos</span><h4>Capoeira</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Capoeira"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Licor de Cacao</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Leche Condensada</span><i></i><span class="qty">ANP</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d48" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Batidas y cremosos</span><h4>Batida Tropical</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Batida Tropical"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Licor Café</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa Ananá</span><i></i><span class="qty">2 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d49" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Batidas y cremosos</span><h4>Batida de Platano</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Batida de Platano"><div class="ing"><span class="nm">Vodka o cachaça</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Lic. Banana</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa o jarabe Banana</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Leche condensada</span><i></i><span class="qty">ANP</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d50" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Batidas y cremosos</span><h4>Batida de Ananá</h4><span class="ctag">versión hoja 1</span></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Batida de Ananá"><div class="ing"><span class="nm">Vodka/ cachaça</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Pulpa de Ananá</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Licor de Piña</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Leche Conden.</span><i></i><span class="qty">ANP</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados). Existe otra Batida de Ananá en la hoja 2.</dd></div>
+</dl></div></article><article class="card" id="d51" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Batidas y cremosos</span><h4>Batida de Morango</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Batida de Morango"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Lic. Frutilla</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa Frutilla</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Leche cond.</span><i></i><span class="qty">ANP</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d52" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Batidas y cremosos</span><h4>Capeta</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Capeta"><div class="ing"><span class="nm">Vodka /cachaça</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Pulpa Guaraná</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Canela</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Leche cond.</span><i></i><span class="qty">ANP</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d53" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Batidas y cremosos</span><h4>Super Batida</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Super Batida"><div class="ing"><span class="nm">Vodka/cachaça</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Licor de Durazno</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Licor de Frutilla</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Licor Banana</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Licor de Piña</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Pulpas de frutas</span><i></i><span class="qty">½ oz c/u</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article><article class="card" id="d54" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Batidas y cremosos</span><h4>Hula-Hula</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Hula-Hula"><div class="ing"><span class="nm">Vodka</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Piña Colada</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Leche. Cond.</span><i></i><span class="qty">ANP</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Garnish</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 1 del original (sin cristalería ni garnish indicados).</dd></div>
+</dl></div></article></div><h3 class="sub">Daiquiris de fruta<span>5</span></h3><div class="grid"><article class="card" id="d55" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris de fruta</span><h4>Raspberry Daiquiri</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Raspberry Daiquiri"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Limón</span><i></i><span class="qty">1 dash</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Puré Frambuesa Main Fusion</span><i></i><span class="qty">2 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Rodaja de lima</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original.</dd></div>
+</dl></div></article><article class="card" id="d56" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris de fruta</span><h4>Peach Daiquiri</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Peach Daiquiri"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Limón</span><i></i><span class="qty">1 dash</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Pulpa Durazno</span><i></i><span class="qty">2 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Rodaja de limón</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original.</dd></div>
+</dl></div></article><article class="card" id="d57" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris de fruta</span><h4>Strawberry Daiquiri</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Strawberry Daiquiri"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Limón</span><i></i><span class="qty">1 dash</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Pulpa frutilla</span><i></i><span class="qty">2 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Frutilla y hoja de menta</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original.</dd></div>
+</dl></div></article><article class="card" id="d58" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris de fruta</span><h4>Basil Daiquiri</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-coctel"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Basil Daiquiri"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Limón</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Almíbar simple</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Albahaca</span><i></i><span class="qty">10 hojas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Copa cóctel</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Zest de limón y hoja de albahaca</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original.</dd></div>
+</dl></div></article><article class="card" id="d59" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Daiquiris de fruta</span><h4>Passion Fruit Daiquiri</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Passion Fruit Daiquiri"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Limón</span><i></i><span class="qty">1 dash</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div><div class="ing"><span class="nm">Pulpa maracuyá</span><i></i><span class="qty">2 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Rodaja de lima</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original.</dd></div>
+</dl></div></article></div><h3 class="sub">Coladas y batidas de la hoja 2<span>5</span></h3><div class="grid"><article class="card" id="d60" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Coladas y batidas de la hoja 2</span><h4>Piña Colada</h4><span class="ctag">versión hoja 2</span></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-hurricane"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Piña Colada"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Leche de coco</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa ananá</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Copa hurricane</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Triángulo de ananá y cereza</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original. Existe otra Piña Colada en la hoja 1.</dd></div>
+</dl></div></article><article class="card" id="d61" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Coladas y batidas de la hoja 2</span><h4>Colada de frutilla</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-hurricane"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Colada de frutilla"><div class="ing"><span class="nm">Ron</span><i></i><span class="qty">1 ½ oz</span></div><div class="ing"><span class="nm">Licor de frutilla Tres Plumas</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Piña colada Tres Plumas</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Pulpa frutilla</span><i></i><span class="qty">1 oz</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">2 cdas</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Copa hurricane</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Frutilla</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original.</dd></div>
+</dl></div></article><article class="card" id="d62" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Coladas y batidas de la hoja 2</span><h4>Batida de Ananá</h4><span class="ctag">versión hoja 2</span></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Batida de Ananá"><div class="ing"><span class="nm">Cachaça</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Licor de ananá</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Pulpa de ananá</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Leche condensada</span><i></i><span class="qty">1 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Triángulo de ananá</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original. Existe otra Batida de Ananá en la hoja 1.</dd></div>
+</dl></div></article><article class="card" id="d63" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Coladas y batidas de la hoja 2</span><h4>Batida de coco</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Batida de coco"><div class="ing"><span class="nm">Cachaça</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Leche de coco</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Azúcar</span><i></i><span class="qty">1 cda</span></div><div class="ing"><span class="nm">Leche condensada</span><i></i><span class="qty">1 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Triángulo de ananá y cereza</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original.</dd></div>
+</dl></div></article><article class="card" id="d64" data-sec="f">
+<header class="ch"><div><span class="kick">Frozen · Coladas y batidas de la hoja 2</span><h4>Batida de frutilla</h4></div><svg class="gi" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg></header>
+<div class="cb"><span class="orig">Receta original</span>
+<div class="ings" tabindex="0" role="group" aria-label="Ingredientes de Batida de frutilla"><div class="ing"><span class="nm">Cachaça</span><i></i><span class="qty">2 oz</span></div><div class="ing"><span class="nm">Licor de frutilla Tres Plumas</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Pulpa de frutilla</span><i></i><span class="qty">½ oz</span></div><div class="ing"><span class="nm">Leche condensada</span><i></i><span class="qty">1 oz</span></div></div>
+<dl class="meta">
+<div class="mrow"><dt>Cristalería</dt><dd>Trago largo</dd></div>
+<div class="mrow"><dt>Garnish</dt><dd>Frutilla</dd></div>
+<div class="mrow"><dt>Hielo y procedimiento</dt><dd><span class="nd">No indicado en el original</span></dd></div>
+<div class="mrow"><dt>Observaciones</dt><dd>Hoja 2 del original. La hoja 1 tiene una receta parecida llamada Batida de Morango.</dd></div>
+</dl></div></article></div><aside class="aid "><span class="aidtag">Ayuda de estudio · no es parte de la receta original</span><h5>Cómo leer los Frozen</h5><p>La hoja 1 usa «oz» y deja la leche condensada en «ANP» (6 tragos). La hoja 2 indica cristalería y garnish. Las bebidas repetidas (Piña Colada, Batida de Ananá) tienen medidas distintas en cada hoja.</p></aside></div></section><section class="ayudas" id="ayudas"><div class="in pg">
+<p class="eyebrow">Sección 5</p>
+<h2 class="t">Ayudas para memorizar</h2>
+<p class="lead">Todo lo de esta sección es material de estudio armado a partir de tus recetas. No reemplaza las fichas.</p>
+
+<div class="ay" id="similares"><h3>Tragos similares</h3><p class="lead">Grupos que comparten estructura. Aprendé la fórmula y después lo que cambia.</p><div class="simgrid"><div class="sim s-m"><h5>Caipis (9)</h5><p class="formula">Lima verde ½ · Azúcar 2 cdas · Almíbar 1 oz · bebida 1 ½ oz · Menta 5 hojas · Facetado</p><p>Cambia la bebida. Caipifruta y Caipicitrica cambian los cítricos.</p><p class="chips"><a href="#d0" class="chip" data-go="d0">Caipirinha</a><a href="#d1" class="chip" data-go="d1">Caipiroska</a><a href="#d2" class="chip" data-go="d2">Caipirisima</a><a href="#d3" class="chip" data-go="d3">Camparinha</a><a href="#d4" class="chip" data-go="d4">Jaggerinha</a><a href="#d5" class="chip" data-go="d5">Caipigancia</a><a href="#d6" class="chip" data-go="d6">CaipiBu</a><a href="#d7" class="chip" data-go="d7">Caipifruta</a><a href="#d8" class="chip" data-go="d8">Caipicitrica</a></p></div><div class="sim s-d"><h5>Con Coca cola (3)</h5><p class="formula">Base 1½ + Coca cola Completar · Trago largo</p><p>Cambia la base: Fernet, Whisky o Ron. Cuba libre suma Limón (rodaja) y garnish.</p><p class="chips"><a href="#d9" class="chip" data-go="d9">Fernet Cola</a><a href="#d10" class="chip" data-go="d10">Whiscola</a><a href="#d11" class="chip" data-go="d11">Cuba libre</a></p></div><div class="sim s-d"><h5>Sour mix + soda o tónica (4)</h5><p class="formula">Base 1½ + Sour mix 1 + Soda Completar · Trago largo</p><p>Tom Collins y Gin Rickey usan Gin; John Collins usa Whisky. Gintonic cambia el sour mix a Dash y la soda por Tónica.</p><p class="chips"><a href="#d15" class="chip" data-go="d15">Tom Collins</a><a href="#d16" class="chip" data-go="d16">John Collins</a><a href="#d17" class="chip" data-go="d17">Gin Rickey</a><a href="#d14" class="chip" data-go="d14">Gintonic</a></p></div><div class="sim s-d"><h5>Vodka + licor + naranja (5)</h5><p class="formula">Vodka 1½ + licor 1 + Jugo de naranja Completar · Trago largo</p><p>Cambia el licor: Blue curaçao, Lic Banana o Lic Melón. Blind Melon agrega Granadina (Dash). Sex On The Beach (Batidos) sigue la misma idea con Lic durazno y Granadina Dash.</p><p class="chips"><a href="#d18" class="chip" data-go="d18">Atomic Green</a><a href="#d19" class="chip" data-go="d19">After sex</a><a href="#d20" class="chip" data-go="d20">Melónball</a><a href="#d21" class="chip" data-go="d21">Blind Melon</a><a href="#d30" class="chip" data-go="d30">Sex On The Beach</a></p></div><div class="sim s-d"><h5>Lemonades (3)</h5><p class="formula">Base 1½ + licor 1 + Sour mix 1 + Sprite Completar · Trago largo</p><p>Cambia la base y el licor: Vodka con Lic Melón, Vodka con Blue curaçao, Whisky con Triple sec.</p><p class="chips"><a href="#d26" class="chip" data-go="d26">Sprite Melon</a><a href="#d27" class="chip" data-go="d27">Electric Lemonade</a><a href="#d28" class="chip" data-go="d28">Scotch Lemonade</a></p></div><div class="sim s-d"><h5>Gancia en cuatro versiones</h5><p class="formula">Gancia aparece en 4 tragos</p><p>Gancia: 1½ + Sour mix 1 + Sprite. Gancia pomelo: 2 + Pomelo. Gancia Batido: 4 + Sour mix 1 (facetado). Caipigancia: caipi con Gancia 1 ½ oz.</p><p class="chips"><a href="#d12" class="chip" data-go="d12">Gancia</a><a href="#d13" class="chip" data-go="d13">Gancia pomelo</a><a href="#d29" class="chip" data-go="d29">Gancia Batido</a><a href="#d5" class="chip" data-go="d5">Caipigancia</a></p></div><div class="sim s-b"><h5>Vodka 1½ + Piña colada (5)</h5><p class="formula">Pantera Rosa, Cielito Lindo y Kriptonita: Piña colada 3 + Dash. Orgasmo y Samantha: licor 1 + Piña colada 2 + Granadina Dash.</p><p>El Dash define los tres primeros: Granadina, Blue curaçao o Lic Menta. Orgasmo y Samantha se separan por el licor: durazno o banana.</p><p class="chips"><a href="#d32" class="chip" data-go="d32">Pantera Rosa</a><a href="#d33" class="chip" data-go="d33">Cielito Lindo</a><a href="#d34" class="chip" data-go="d34">Kriptonita</a><a href="#d35" class="chip" data-go="d35">Orgasmo</a><a href="#d36" class="chip" data-go="d36">Samantha</a></p></div><div class="sim s-f"><h5>Margaritas frozen (3)</h5><p class="formula">Tequila + licor + mezcla</p><p>Margarita: 2 oz tequila. Durazno y Blue: tequila 1 ½ oz. Durazno lleva Lic. Durazno y Pulpa Durazno; Blue lleva Blue Curaçao y Sour mix 2 ½ oz.</p><p class="chips"><a href="#d40" class="chip" data-go="d40">Margarita</a><a href="#d41" class="chip" data-go="d41">Margarita Durazno</a><a href="#d42" class="chip" data-go="d42">Margarita Blue</a></p></div><div class="sim s-f"><h5>Base 1 ½ + licor 1 + pulpa 2 ½ (hoja 1)</h5><p class="formula">Ron o tequila 1 ½ oz + licor 1 oz + pulpa 2 ½ oz</p><p>Cambia el sabor del licor y de la pulpa: frutilla, coco con ananá, ananá. Margarita Durazno usa la misma forma con tequila.</p><p class="chips"><a href="#d43" class="chip" data-go="d43">Daiquiri de Frutilla</a><a href="#d44" class="chip" data-go="d44">Piña Colada (versión hoja 1)</a><a href="#d45" class="chip" data-go="d45">Daiquiri de Anana</a><a href="#d41" class="chip" data-go="d41">Margarita Durazno</a></p></div><div class="sim s-f"><h5>Daiquiris de la hoja 2 (5)</h5><p class="formula">Ron 1 ½ oz · Limón 1 dash · Azúcar 2 cdas · pulpa o puré 2 oz · Trago largo</p><p>Cambia la fruta: frambuesa, durazno, frutilla, maracuyá. Basil Daiquiri es el distinto: Limón ½ oz, Almíbar simple ½ oz, Albahaca 10 hojas y Copa cóctel.</p><p class="chips"><a href="#d55" class="chip" data-go="d55">Raspberry Daiquiri</a><a href="#d56" class="chip" data-go="d56">Peach Daiquiri</a><a href="#d57" class="chip" data-go="d57">Strawberry Daiquiri</a><a href="#d59" class="chip" data-go="d59">Passion Fruit Daiquiri</a><a href="#d58" class="chip" data-go="d58">Basil Daiquiri</a></p></div><div class="sim s-f"><h5>Batidas con leche condensada</h5><p class="formula">Hoja 1: base 2 oz (1 oz en Super Batida) + Leche condensada ANP. Hoja 2: Cachaça 2 oz + Leche condensada 1 oz.</p><p>Cambia el licor y la pulpa. Batida Tropical no lleva leche condensada.</p><p class="chips"><a href="#d47" class="chip" data-go="d47">Capoeira</a><a href="#d49" class="chip" data-go="d49">Batida de Platano</a><a href="#d50" class="chip" data-go="d50">Batida de Ananá (versión hoja 1)</a><a href="#d51" class="chip" data-go="d51">Batida de Morango</a><a href="#d52" class="chip" data-go="d52">Capeta</a><a href="#d54" class="chip" data-go="d54">Hula-Hula</a><a href="#d62" class="chip" data-go="d62">Batida de Ananá (versión hoja 2)</a><a href="#d63" class="chip" data-go="d63">Batida de coco</a><a href="#d64" class="chip" data-go="d64">Batida de frutilla</a></p></div></div></div>
+
+<div class="ay" id="compartidos"><h3>Ingredientes compartidos</h3><p class="lead">Ingredientes que aparecen en 4 o más recetas. Tocá una barra para ver en cuáles.</p><div class="bars"><details class="bar"><summary><span class="bn">Vodka</span><span class="bt"><span class="bf" style="width:100.0%"></span></span><span class="bv">25</span></summary>
+<p class="chips"><a href="#d1" class="chip" data-go="d1">Caipiroska</a><a href="#d7" class="chip" data-go="d7">Caipifruta</a><a href="#d8" class="chip" data-go="d8">Caipicitrica</a><a href="#d18" class="chip" data-go="d18">Atomic Green</a><a href="#d19" class="chip" data-go="d19">After sex</a><a href="#d20" class="chip" data-go="d20">Melónball</a><a href="#d21" class="chip" data-go="d21">Blind Melon</a><a href="#d25" class="chip" data-go="d25">Destornillador</a><a href="#d26" class="chip" data-go="d26">Sprite Melon</a><a href="#d27" class="chip" data-go="d27">Electric Lemonade</a><a href="#d30" class="chip" data-go="d30">Sex On The Beach</a><a href="#d31" class="chip" data-go="d31">Primavera</a><a href="#d32" class="chip" data-go="d32">Pantera Rosa</a><a href="#d33" class="chip" data-go="d33">Cielito Lindo</a><a href="#d34" class="chip" data-go="d34">Kriptonita</a><a href="#d35" class="chip" data-go="d35">Orgasmo</a><a href="#d36" class="chip" data-go="d36">Samantha</a><a href="#d47" class="chip" data-go="d47">Capoeira</a><a href="#d48" class="chip" data-go="d48">Batida Tropical</a><a href="#d49" class="chip" data-go="d49">Batida de Platano</a><a href="#d50" class="chip" data-go="d50">Batida de Ananá (versión hoja 1)</a><a href="#d51" class="chip" data-go="d51">Batida de Morango</a><a href="#d52" class="chip" data-go="d52">Capeta</a><a href="#d53" class="chip" data-go="d53">Super Batida</a><a href="#d54" class="chip" data-go="d54">Hula-Hula</a></p></details><details class="bar"><summary><span class="bn">Azúcar</span><span class="bt"><span class="bf" style="width:64.0%"></span></span><span class="bv">16</span></summary>
+<p class="chips"><a href="#d0" class="chip" data-go="d0">Caipirinha</a><a href="#d1" class="chip" data-go="d1">Caipiroska</a><a href="#d2" class="chip" data-go="d2">Caipirisima</a><a href="#d3" class="chip" data-go="d3">Camparinha</a><a href="#d4" class="chip" data-go="d4">Jaggerinha</a><a href="#d5" class="chip" data-go="d5">Caipigancia</a><a href="#d6" class="chip" data-go="d6">CaipiBu</a><a href="#d7" class="chip" data-go="d7">Caipifruta</a><a href="#d8" class="chip" data-go="d8">Caipicitrica</a><a href="#d55" class="chip" data-go="d55">Raspberry Daiquiri</a><a href="#d56" class="chip" data-go="d56">Peach Daiquiri</a><a href="#d57" class="chip" data-go="d57">Strawberry Daiquiri</a><a href="#d59" class="chip" data-go="d59">Passion Fruit Daiquiri</a><a href="#d60" class="chip" data-go="d60">Piña Colada (versión hoja 2)</a><a href="#d61" class="chip" data-go="d61">Colada de frutilla</a><a href="#d63" class="chip" data-go="d63">Batida de coco</a></p></details><details class="bar"><summary><span class="bn">Ron</span><span class="bt"><span class="bf" style="width:56.0%"></span></span><span class="bv">14</span></summary>
+<p class="chips"><a href="#d2" class="chip" data-go="d2">Caipirisima</a><a href="#d11" class="chip" data-go="d11">Cuba libre</a><a href="#d24" class="chip" data-go="d24">Dragón Lady</a><a href="#d43" class="chip" data-go="d43">Daiquiri de Frutilla</a><a href="#d44" class="chip" data-go="d44">Piña Colada (versión hoja 1)</a><a href="#d45" class="chip" data-go="d45">Daiquiri de Anana</a><a href="#d46" class="chip" data-go="d46">Daiquiri Mix</a><a href="#d55" class="chip" data-go="d55">Raspberry Daiquiri</a><a href="#d56" class="chip" data-go="d56">Peach Daiquiri</a><a href="#d57" class="chip" data-go="d57">Strawberry Daiquiri</a><a href="#d58" class="chip" data-go="d58">Basil Daiquiri</a><a href="#d59" class="chip" data-go="d59">Passion Fruit Daiquiri</a><a href="#d60" class="chip" data-go="d60">Piña Colada (versión hoja 2)</a><a href="#d61" class="chip" data-go="d61">Colada de frutilla</a></p></details><details class="bar"><summary><span class="bn">Almíbar</span><span class="bt"><span class="bf" style="width:44.0%"></span></span><span class="bv">11</span></summary>
+<p class="chips"><a href="#d0" class="chip" data-go="d0">Caipirinha</a><a href="#d1" class="chip" data-go="d1">Caipiroska</a><a href="#d2" class="chip" data-go="d2">Caipirisima</a><a href="#d3" class="chip" data-go="d3">Camparinha</a><a href="#d4" class="chip" data-go="d4">Jaggerinha</a><a href="#d5" class="chip" data-go="d5">Caipigancia</a><a href="#d6" class="chip" data-go="d6">CaipiBu</a><a href="#d7" class="chip" data-go="d7">Caipifruta</a><a href="#d8" class="chip" data-go="d8">Caipicitrica</a><a href="#d39" class="chip" data-go="d39">Alexander</a><a href="#d58" class="chip" data-go="d58">Basil Daiquiri</a></p></details><details class="bar"><summary><span class="bn">Sour mix</span><span class="bt"><span class="bf" style="width:44.0%"></span></span><span class="bv">11</span></summary>
+<p class="chips"><a href="#d12" class="chip" data-go="d12">Gancia</a><a href="#d14" class="chip" data-go="d14">Gintonic</a><a href="#d15" class="chip" data-go="d15">Tom Collins</a><a href="#d16" class="chip" data-go="d16">John Collins</a><a href="#d17" class="chip" data-go="d17">Gin Rickey</a><a href="#d26" class="chip" data-go="d26">Sprite Melon</a><a href="#d27" class="chip" data-go="d27">Electric Lemonade</a><a href="#d28" class="chip" data-go="d28">Scotch Lemonade</a><a href="#d29" class="chip" data-go="d29">Gancia Batido</a><a href="#d40" class="chip" data-go="d40">Margarita</a><a href="#d42" class="chip" data-go="d42">Margarita Blue</a></p></details><details class="bar"><summary><span class="bn">Jugo de naranja</span><span class="bt"><span class="bf" style="width:36.0%"></span></span><span class="bv">9</span></summary>
+<p class="chips"><a href="#d18" class="chip" data-go="d18">Atomic Green</a><a href="#d19" class="chip" data-go="d19">After sex</a><a href="#d20" class="chip" data-go="d20">Melónball</a><a href="#d21" class="chip" data-go="d21">Blind Melon</a><a href="#d22" class="chip" data-go="d22">Tequila sunrise</a><a href="#d23" class="chip" data-go="d23">Fuzzy Nevel</a><a href="#d24" class="chip" data-go="d24">Dragón Lady</a><a href="#d30" class="chip" data-go="d30">Sex On The Beach</a><a href="#d31" class="chip" data-go="d31">Primavera</a></p></details><details class="bar"><summary><span class="bn">Leche condensada</span><span class="bt"><span class="bf" style="width:36.0%"></span></span><span class="bv">9</span></summary>
+<p class="chips"><a href="#d47" class="chip" data-go="d47">Capoeira</a><a href="#d49" class="chip" data-go="d49">Batida de Platano</a><a href="#d50" class="chip" data-go="d50">Batida de Ananá (versión hoja 1)</a><a href="#d51" class="chip" data-go="d51">Batida de Morango</a><a href="#d52" class="chip" data-go="d52">Capeta</a><a href="#d54" class="chip" data-go="d54">Hula-Hula</a><a href="#d62" class="chip" data-go="d62">Batida de Ananá (versión hoja 2)</a><a href="#d63" class="chip" data-go="d63">Batida de coco</a><a href="#d64" class="chip" data-go="d64">Batida de frutilla</a></p></details><details class="bar"><summary><span class="bn">Cachaça</span><span class="bt"><span class="bf" style="width:32.0%"></span></span><span class="bv">8</span></summary>
+<p class="chips"><a href="#d0" class="chip" data-go="d0">Caipirinha</a><a href="#d49" class="chip" data-go="d49">Batida de Platano</a><a href="#d50" class="chip" data-go="d50">Batida de Ananá (versión hoja 1)</a><a href="#d52" class="chip" data-go="d52">Capeta</a><a href="#d53" class="chip" data-go="d53">Super Batida</a><a href="#d62" class="chip" data-go="d62">Batida de Ananá (versión hoja 2)</a><a href="#d63" class="chip" data-go="d63">Batida de coco</a><a href="#d64" class="chip" data-go="d64">Batida de frutilla</a></p></details><details class="bar"><summary><span class="bn">Lima verde</span><span class="bt"><span class="bf" style="width:32.0%"></span></span><span class="bv">8</span></summary>
+<p class="chips"><a href="#d0" class="chip" data-go="d0">Caipirinha</a><a href="#d1" class="chip" data-go="d1">Caipiroska</a><a href="#d2" class="chip" data-go="d2">Caipirisima</a><a href="#d3" class="chip" data-go="d3">Camparinha</a><a href="#d4" class="chip" data-go="d4">Jaggerinha</a><a href="#d5" class="chip" data-go="d5">Caipigancia</a><a href="#d6" class="chip" data-go="d6">CaipiBu</a><a href="#d7" class="chip" data-go="d7">Caipifruta</a></p></details><details class="bar"><summary><span class="bn">Piña colada (mezcla)</span><span class="bt"><span class="bf" style="width:32.0%"></span></span><span class="bv">8</span></summary>
+<p class="chips"><a href="#d32" class="chip" data-go="d32">Pantera Rosa</a><a href="#d33" class="chip" data-go="d33">Cielito Lindo</a><a href="#d34" class="chip" data-go="d34">Kriptonita</a><a href="#d35" class="chip" data-go="d35">Orgasmo</a><a href="#d36" class="chip" data-go="d36">Samantha</a><a href="#d37" class="chip" data-go="d37">Éxtasis</a><a href="#d54" class="chip" data-go="d54">Hula-Hula</a><a href="#d61" class="chip" data-go="d61">Colada de frutilla</a></p></details><details class="bar"><summary><span class="bn">Granadina</span><span class="bt"><span class="bf" style="width:28.0%"></span></span><span class="bv">7</span></summary>
+<p class="chips"><a href="#d21" class="chip" data-go="d21">Blind Melon</a><a href="#d22" class="chip" data-go="d22">Tequila sunrise</a><a href="#d24" class="chip" data-go="d24">Dragón Lady</a><a href="#d30" class="chip" data-go="d30">Sex On The Beach</a><a href="#d32" class="chip" data-go="d32">Pantera Rosa</a><a href="#d35" class="chip" data-go="d35">Orgasmo</a><a href="#d36" class="chip" data-go="d36">Samantha</a></p></details><details class="bar"><summary><span class="bn">Licor de durazno</span><span class="bt"><span class="bf" style="width:28.0%"></span></span><span class="bv">7</span></summary>
+<p class="chips"><a href="#d23" class="chip" data-go="d23">Fuzzy Nevel</a><a href="#d30" class="chip" data-go="d30">Sex On The Beach</a><a href="#d35" class="chip" data-go="d35">Orgasmo</a><a href="#d37" class="chip" data-go="d37">Éxtasis</a><a href="#d41" class="chip" data-go="d41">Margarita Durazno</a><a href="#d46" class="chip" data-go="d46">Daiquiri Mix</a><a href="#d53" class="chip" data-go="d53">Super Batida</a></p></details><details class="bar"><summary><span class="bn">Licor de frutilla</span><span class="bt"><span class="bf" style="width:28.0%"></span></span><span class="bv">7</span></summary>
+<p class="chips"><a href="#d37" class="chip" data-go="d37">Éxtasis</a><a href="#d43" class="chip" data-go="d43">Daiquiri de Frutilla</a><a href="#d46" class="chip" data-go="d46">Daiquiri Mix</a><a href="#d51" class="chip" data-go="d51">Batida de Morango</a><a href="#d53" class="chip" data-go="d53">Super Batida</a><a href="#d61" class="chip" data-go="d61">Colada de frutilla</a><a href="#d64" class="chip" data-go="d64">Batida de frutilla</a></p></details><details class="bar"><summary><span class="bn">Limón</span><span class="bt"><span class="bf" style="width:28.0%"></span></span><span class="bv">7</span></summary>
+<p class="chips"><a href="#d8" class="chip" data-go="d8">Caipicitrica</a><a href="#d11" class="chip" data-go="d11">Cuba libre</a><a href="#d55" class="chip" data-go="d55">Raspberry Daiquiri</a><a href="#d56" class="chip" data-go="d56">Peach Daiquiri</a><a href="#d57" class="chip" data-go="d57">Strawberry Daiquiri</a><a href="#d58" class="chip" data-go="d58">Basil Daiquiri</a><a href="#d59" class="chip" data-go="d59">Passion Fruit Daiquiri</a></p></details><details class="bar"><summary><span class="bn">Menta</span><span class="bt"><span class="bf" style="width:28.0%"></span></span><span class="bv">7</span></summary>
+<p class="chips"><a href="#d0" class="chip" data-go="d0">Caipirinha</a><a href="#d1" class="chip" data-go="d1">Caipiroska</a><a href="#d2" class="chip" data-go="d2">Caipirisima</a><a href="#d3" class="chip" data-go="d3">Camparinha</a><a href="#d4" class="chip" data-go="d4">Jaggerinha</a><a href="#d7" class="chip" data-go="d7">Caipifruta</a><a href="#d8" class="chip" data-go="d8">Caipicitrica</a></p></details><details class="bar"><summary><span class="bn">Pulpa de ananá</span><span class="bt"><span class="bf" style="width:24.0%"></span></span><span class="bv">6</span></summary>
+<p class="chips"><a href="#d44" class="chip" data-go="d44">Piña Colada (versión hoja 1)</a><a href="#d45" class="chip" data-go="d45">Daiquiri de Anana</a><a href="#d48" class="chip" data-go="d48">Batida Tropical</a><a href="#d50" class="chip" data-go="d50">Batida de Ananá (versión hoja 1)</a><a href="#d60" class="chip" data-go="d60">Piña Colada (versión hoja 2)</a><a href="#d62" class="chip" data-go="d62">Batida de Ananá (versión hoja 2)</a></p></details><details class="bar"><summary><span class="bn">Pulpa de frutilla</span><span class="bt"><span class="bf" style="width:24.0%"></span></span><span class="bv">6</span></summary>
+<p class="chips"><a href="#d43" class="chip" data-go="d43">Daiquiri de Frutilla</a><a href="#d46" class="chip" data-go="d46">Daiquiri Mix</a><a href="#d51" class="chip" data-go="d51">Batida de Morango</a><a href="#d57" class="chip" data-go="d57">Strawberry Daiquiri</a><a href="#d61" class="chip" data-go="d61">Colada de frutilla</a><a href="#d64" class="chip" data-go="d64">Batida de frutilla</a></p></details><details class="bar"><summary><span class="bn">Licor de banana</span><span class="bt"><span class="bf" style="width:20.0%"></span></span><span class="bv">5</span></summary>
+<p class="chips"><a href="#d19" class="chip" data-go="d19">After sex</a><a href="#d36" class="chip" data-go="d36">Samantha</a><a href="#d37" class="chip" data-go="d37">Éxtasis</a><a href="#d49" class="chip" data-go="d49">Batida de Platano</a><a href="#d53" class="chip" data-go="d53">Super Batida</a></p></details><details class="bar"><summary><span class="bn">Blue curaçao</span><span class="bt"><span class="bf" style="width:16.0%"></span></span><span class="bv">4</span></summary>
+<p class="chips"><a href="#d18" class="chip" data-go="d18">Atomic Green</a><a href="#d27" class="chip" data-go="d27">Electric Lemonade</a><a href="#d33" class="chip" data-go="d33">Cielito Lindo</a><a href="#d42" class="chip" data-go="d42">Margarita Blue</a></p></details><details class="bar"><summary><span class="bn">Gancia</span><span class="bt"><span class="bf" style="width:16.0%"></span></span><span class="bv">4</span></summary>
+<p class="chips"><a href="#d5" class="chip" data-go="d5">Caipigancia</a><a href="#d12" class="chip" data-go="d12">Gancia</a><a href="#d13" class="chip" data-go="d13">Gancia pomelo</a><a href="#d29" class="chip" data-go="d29">Gancia Batido</a></p></details><details class="bar"><summary><span class="bn">Sprite</span><span class="bt"><span class="bf" style="width:16.0%"></span></span><span class="bv">4</span></summary>
+<p class="chips"><a href="#d12" class="chip" data-go="d12">Gancia</a><a href="#d26" class="chip" data-go="d26">Sprite Melon</a><a href="#d27" class="chip" data-go="d27">Electric Lemonade</a><a href="#d28" class="chip" data-go="d28">Scotch Lemonade</a></p></details><details class="bar"><summary><span class="bn">Tequila</span><span class="bt"><span class="bf" style="width:16.0%"></span></span><span class="bv">4</span></summary>
+<p class="chips"><a href="#d22" class="chip" data-go="d22">Tequila sunrise</a><a href="#d40" class="chip" data-go="d40">Margarita</a><a href="#d41" class="chip" data-go="d41">Margarita Durazno</a><a href="#d42" class="chip" data-go="d42">Margarita Blue</a></p></details><details class="bar"><summary><span class="bn">Whisky</span><span class="bt"><span class="bf" style="width:16.0%"></span></span><span class="bv">4</span></summary>
+<p class="chips"><a href="#d10" class="chip" data-go="d10">Whiscola</a><a href="#d16" class="chip" data-go="d16">John Collins</a><a href="#d28" class="chip" data-go="d28">Scotch Lemonade</a><a href="#d38" class="chip" data-go="d38">Chacho</a></p></details></div>
+<p class="note">Agrupé variantes de escritura (por ejemplo «Lic. Durazno» y «Lic durazno») como un solo ingrediente.</p></div>
+
+<div class="ay" id="tecnicas"><h3>Técnicas de preparación</h3><p class="lead">Definiciones generales de bartending. Tus planillas solo nombran la sección, no explican cómo se prepara cada trago.</p><div class="tecgrid"><div class="tec"><h5>Machacar</h5><p>Presionar fruta, azúcar o hierbas dentro del vaso para extraer jugo y aroma antes de agregar el resto.</p><p class="where">Se relaciona con: Sección Tragos Machacados (los Caipis).</p></div><div class="tec"><h5>Preparar directo</h5><p>Armar la bebida en el mismo vaso en que se sirve. «Completar» indica llenar con el mixer al final.</p><p class="where">Se relaciona con: Sección Tragos Directos.</p></div><div class="tec"><h5>Batir</h5><p>Agitar los ingredientes con hielo en una coctelera para enfriar y mezclar bien.</p><p class="where">Se relaciona con: Sección Tragos Batidos.</p></div><div class="tec"><h5>Refrescar y mezclar</h5><p>Enfriar los ingredientes con hielo revolviendo suavemente, sin agitar con fuerza. Revisá con tu escuela cómo usa este término.</p><p class="where">Se relaciona con: Ninguna sección lo nombra.</p></div><div class="tec"><h5>Licuar (frozen)</h5><p>Triturar los ingredientes con hielo en licuadora hasta lograr textura helada.</p><p class="where">Se relaciona con: Sección Tragos Frozen.</p></div></div></div>
+
+<div class="ay" id="tips"><h3>Tips de memoria</h3><div class="tipgrid"><div class="tip"><span>Caipis</span><h5>Una sola receta, siete bebidas</h5><p>Aprendé la fórmula una vez: ½ lima, 2 cdas de azúcar, 1 oz de almíbar, 1 ½ oz de bebida. Después solo recordá qué bebida lleva cada nombre y que Caipigancia y CaipiBu van sin menta.</p></div><div class="tip"><span>Directos</span><h5>1½ más completar</h5><p>En casi todos los Directos la base es 1½. Para cada trago preguntate solo qué se agrega y con qué se completa.</p></div><div class="tip"><span>Collins y Rickey</span><h5>Sour mix 1 + soda</h5><p>Los tres llevan Sour mix 1 y Soda. Gin para Tom Collins y Gin Rickey, Whisky para John Collins.</p></div><div class="tip"><span>Naranja</span><h5>Vodka + licor + jugo</h5><p>Atomic Green, After sex y Melónball son la misma receta con un licor distinto. Blind Melon es Melónball más Granadina.</p></div><div class="tip"><span>Batidos con piña colada</span><h5>Rosa, cielo, verde</h5><p>Pantera Rosa = Granadina (rosa). Cielito Lindo = Blue curaçao (cielo). Kriptonita = Lic Menta (verde). Las tres llevan Vodka 1½ y Piña colada 3.</p></div><div class="tip"><span>Durazno y Banana</span><h5>Dos pares</h5><p>Durazno: Sex On The Beach y Orgasmo. Banana: After sex y Samantha. Cada par comparte el licor.</p></div><div class="tip"><span>Granadina Dash</span><h5>Un toque rojo</h5><p>Lleva Granadina (Dash): Blind Melon, Tequila sunrise, Dragón Lady, Sex On The Beach, Pantera Rosa, Orgasmo y Samantha.</p></div><div class="tip"><span>Gancia</span><h5>Cuatro cantidades</h5><p>Gancia 1½, Gancia pomelo 2, Gancia Batido 4. Orden para recordar: 1½, 2, 4. Caipigancia lleva Gancia 1 ½ oz.</p></div><div class="tip"><span>Daiquiris hoja 2</span><h5>Dash, 2 cdas, 2 oz</h5><p>Con ron 1 ½ oz, cuatro daiquiris repiten Limón 1 dash, Azúcar 2 cdas y 2 oz de fruta. Basil es el que cambia todo.</p></div><div class="tip"><span>ANP</span><h5>Leche condensada en la hoja 1</h5><p>ANP figura en 6 tragos Frozen de la hoja 1 junto a Leche condensada. En la hoja 2 la leche condensada se mide en onzas (1 oz).</p></div></div></div>
+
+<div class="ay" id="diferencias"><h3>Diferencias clave</h3><p class="lead">Pares que se confunden fácil y qué los separa según las recetas originales.</p><div class="difgrid"><div class="dif"><div class="vs"><b>Tom Collins</b><span>vs</span><b>John Collins</b></div><p>Cambia la base: Gin en Tom Collins, Whisky en John Collins. Tom Collins tiene Piel de limón de garnish; John Collins no indica garnish.</p></div><div class="dif"><div class="vs"><b>Tom Collins</b><span>vs</span><b>Gin Rickey</b></div><p>Los ingredientes y cantidades son iguales. En el original solo cambia el garnish: Piel de limón en Tom Collins y ninguno indicado en Gin Rickey.</p></div><div class="dif"><div class="vs"><b>Gintonic</b><span>vs</span><b>Tom Collins</b></div><p>Gintonic: Sour mix Dash y Tónica. Tom Collins: Sour mix 1 y Soda. Ambos con Piel de limón.</p></div><div class="dif"><div class="vs"><b>Melónball</b><span>vs</span><b>Blind Melon</b></div><p>Blind Melon suma Granadina (Dash). El resto es igual.</p></div><div class="dif"><div class="vs"><b>Tequila sunrise</b><span>vs</span><b>Destornillador</b></div><p>Los dos llevan Rodaja de naranja. Tequila sunrise: Tequila, Jugo de naranja y Granadina Dash. Destornillador: Vodka y «Destornillador» para completar.</p></div><div class="dif"><div class="vs"><b>Orgasmo</b><span>vs</span><b>Samantha</b></div><p>Cambia solo el licor: Lic durazno en Orgasmo, Lic Banana en Samantha.</p></div><div class="dif"><div class="vs"><b>Pantera Rosa</b><span>vs</span><b>Kriptonita</b></div><p>Mismo Vodka 1½ y Piña colada 3. Cambia el Dash: Granadina o Lic Menta. Cielito Lindo usa Blue curaçao.</p></div><div class="dif"><div class="vs"><b>Gancia</b><span>vs</span><b>Gancia pomelo</b></div><p>Gancia: 1½ + Sour mix 1 + Sprite. Gancia pomelo: 2 + Pomelo para completar.</p></div><div class="dif"><div class="vs"><b>Gancia</b><span>vs</span><b>Gancia Batido</b></div><p>Gancia Batido usa Gancia 4 y Sour mix 1 en vaso facetado con Rodaja de limón. Gancia usa 1½ en trago largo.</p></div><div class="dif"><div class="vs"><b>Sex On The Beach</b><span>vs</span><b>After sex</b></div><p>Ambos llevan Vodka 1½, licor 1 y Jugo de naranja. Sex On The Beach usa Lic durazno, Granadina Dash y Rodaja de naranja y está en Batidos; After sex usa Lic Banana.</p></div><div class="dif"><div class="vs"><b>Margarita</b><span>vs</span><b>Margarita Blue</b></div><p>Margarita: Tequila 2 oz, Triple Sec 1 ½ oz y Sour Mix 1 ½ oz. Blue: Tequila 1 ½ oz, Blue Curaçao 1 oz y Sour mix 2 ½ oz.</p></div><div class="dif"><div class="vs"><b>Capoeira</b><span>vs</span><b>Batida Tropical</b></div><p>Ambos Vodka 2 oz. Capoeira: Licor de Cacao 1 oz y Leche Condensada ANP. Tropical: Licor Café 1 oz y Pulpa Ananá 2 oz.</p></div><div class="dif"><div class="vs"><b>Piña Colada (hoja 1)</b><span>vs</span><b>Piña Colada (hoja 2)</b></div><p>Hoja 1: Ron 1 ½ oz, Lic. Coco 1 oz, Pulpa Ananá 2 ½ oz. Hoja 2: Ron 1 ½ oz, Leche de coco 1 oz, Pulpa ananá 2 oz, Azúcar 2 cdas, Copa hurricane.</p></div><div class="dif"><div class="vs"><b>Batida de Ananá (hoja 1)</b><span>vs</span><b>Batida de Ananá (hoja 2)</b></div><p>Hoja 1: Vodka/ cachaça 2 oz, Pulpa 1 oz, Licor de Piña 1 oz, Leche ANP. Hoja 2: Cachaça 2 oz, Licor de ananá ½ oz, Pulpa ½ oz, Leche condensada 1 oz.</p></div><div class="dif"><div class="vs"><b>Batida de Morango</b><span>vs</span><b>Batida de frutilla</b></div><p>Morango (hoja 1): Vodka 2 oz, Lic. Frutilla 1 oz, Pulpa 1 oz, Leche ANP. Frutilla (hoja 2): Cachaça 2 oz, Licor Tres Plumas ½ oz, Pulpa ½ oz, Leche 1 oz.</p></div></div></div>
+</div></section>
+
+<section class="pg" id="repaso"><div class="in">
+<p class="eyebrow">Sección 6</p>
+<h2 class="t">Repaso</h2>
+<p class="lead">Para revisar todo de un vistazo y ponerte a prueba.</p>
+
+<div class="ay" id="tabla"><h3>Tabla comparativa</h3><p class="lead">Los 65 tragos con sus ingredientes originales, método (según la sección), cristalería y garnish. «—» significa que el original no lo indica.</p><div class="tw" tabindex="0"><table class="cmp"><thead><tr><th>Trago</th><th>Método (sección)</th><th>Ingredientes</th><th>Cristalería</th><th>Garnish</th></tr></thead><tbody><tr class="grp s-m"><td colspan="5">Tragos Machacados</td></tr><tr><th scope="row"><a href="#d0" data-go="d0">Caipirinha</a></th><td>Machacado</td><td>Lima verde <b>½</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Cachaça <b>1 ½ oz</b> · Menta (opcional) <b>5 hojas</b></td><td>Facetado</td><td>—</td></tr><tr><th scope="row"><a href="#d1" data-go="d1">Caipiroska</a></th><td>Machacado</td><td>Lima verde <b>½</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Vodka <b>1 ½ oz</b> · Menta (opcional) <b>5 hojas</b></td><td>Facetado</td><td>—</td></tr><tr><th scope="row"><a href="#d2" data-go="d2">Caipirisima</a></th><td>Machacado</td><td>Lima verde <b>½</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Ron <b>1 ½ oz</b> · Menta (opcional) <b>5 hojas</b></td><td>Facetado</td><td>—</td></tr><tr><th scope="row"><a href="#d3" data-go="d3">Camparinha</a></th><td>Machacado</td><td>Lima verde <b>½</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Campari <b>1 ½ oz</b> · Menta (opcional) <b>5 hojas</b></td><td>Facetado</td><td>—</td></tr><tr><th scope="row"><a href="#d4" data-go="d4">Jaggerinha</a></th><td>Machacado</td><td>Lima verde <b>½</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Jagger <b>1 ½ oz</b> · Menta (opcional) <b>5 hojas</b></td><td>Facetado</td><td>—</td></tr><tr><th scope="row"><a href="#d5" data-go="d5">Caipigancia</a></th><td>Machacado</td><td>Lima verde <b>½</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Gancia <b>1 ½ oz</b></td><td>Facetado</td><td>—</td></tr><tr><th scope="row"><a href="#d6" data-go="d6">CaipiBu</a></th><td>Machacado</td><td>Lima verde <b>½</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Malibu <b>1 ½ oz</b></td><td>Facetado</td><td>—</td></tr><tr><th scope="row"><a href="#d7" data-go="d7">Caipifruta</a></th><td>Machacado</td><td>Fruta a elección <b>½</b> · Lima verde <b>¼</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Vodka <b>1 ½ oz</b> · Menta (opcional) <b>5 hojas</b></td><td>Facetado</td><td>—</td></tr><tr><th scope="row"><a href="#d8" data-go="d8">Caipicitrica</a></th><td>Machacado</td><td>Limón <b>¼</b> · Pomelo <b>¼</b> · Naranja <b>¼</b> · Azúcar <b>2 cdas</b> · Almíbar <b>1 oz</b> · Vodka <b>1 ½ oz</b> · Menta (opcional) <b>5 hojas</b></td><td>Facetado</td><td>—</td></tr><tr class="grp s-d"><td colspan="5">Tragos Directos</td></tr><tr><th scope="row"><a href="#d9" data-go="d9">Fernet Cola</a></th><td>Directo</td><td>Fernet <b>1½</b> · Coca cola <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d10" data-go="d10">Whiscola</a></th><td>Directo</td><td>Whisky <b>1½</b> · Coca cola <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d11" data-go="d11">Cuba libre</a></th><td>Directo</td><td>Ron <b>1½</b> · Coca cola <b>Completar</b> · Limón <b>Rodaja</b></td><td>Trago largo</td><td>Rodaja de limón</td></tr><tr><th scope="row"><a href="#d12" data-go="d12">Gancia</a></th><td>Directo</td><td>Gancia <b>1½</b> · Sour mix (jugo limón) <b>1</b> · Sprite <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d13" data-go="d13">Gancia pomelo</a></th><td>Directo</td><td>Gancia <b>2</b> · Pomelo <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d14" data-go="d14">Gintonic</a></th><td>Directo</td><td>Gin <b>1½</b> · Sour mix (jugo limón) <b>Dash</b> · Tónica <b>Completar</b></td><td>Trago largo</td><td>Piel de limón</td></tr><tr><th scope="row"><a href="#d15" data-go="d15">Tom Collins</a></th><td>Directo</td><td>Gin <b>1½</b> · Sour mix (jugo limón) <b>1</b> · Soda <b>Completar</b></td><td>Trago largo</td><td>Piel de limón</td></tr><tr><th scope="row"><a href="#d16" data-go="d16">John Collins</a></th><td>Directo</td><td>Whisky <b>1½</b> · Sour mix (jugo limón) <b>1</b> · Soda <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d17" data-go="d17">Gin Rickey</a></th><td>Directo</td><td>Gin <b>1½</b> · Sour mix (jugo limón) <b>1</b> · Soda <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d18" data-go="d18">Atomic Green</a></th><td>Directo</td><td>Vodka <b>1½</b> · Blue curaçao <b>1</b> · Jugo de naranja <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d19" data-go="d19">After sex</a></th><td>Directo</td><td>Vodka <b>1½</b> · Lic Banana <b>1</b> · Jugo de naranja <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d20" data-go="d20">Melónball</a></th><td>Directo</td><td>Vodka <b>1½</b> · Lic Melón <b>1</b> · Jugo de naranja <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d21" data-go="d21">Blind Melon</a></th><td>Directo</td><td>Vodka <b>1½</b> · Lic Melón <b>1</b> · Jugo de naranja <b>Completar</b> · Granadina <b>Dash</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d22" data-go="d22">Tequila sunrise</a></th><td>Directo</td><td>Tequila <b>1½</b> · Jugo de naranja <b>Completar</b> · Granadina <b>Dash</b></td><td>Trago largo</td><td>Rodaja de naranja</td></tr><tr><th scope="row"><a href="#d23" data-go="d23">Fuzzy Nevel</a></th><td>Directo</td><td>Lic Durazno <b>2</b> · Jugo de naranja <b>Completar</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d24" data-go="d24">Dragón Lady</a></th><td>Directo</td><td>Ron <b>1½</b> · Triple sec <b>1</b> · Jugo de naranja <b>Completar</b> · Granadina <b>Dash</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d25" data-go="d25">Destornillador</a></th><td>Directo</td><td>Vodka <b>1½</b> · Destornillador <b>Completar</b></td><td>Trago largo</td><td>Rodaja de naranja</td></tr><tr><th scope="row"><a href="#d26" data-go="d26">Sprite Melon</a></th><td>Directo</td><td>Vodka <b>1½</b> · Lic Melón <b>1</b> · Sour mix (jugo limón) <b>1</b> · Sprite <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d27" data-go="d27">Electric Lemonade</a></th><td>Directo</td><td>Vodka <b>1½</b> · Blue curaçao <b>1</b> · Sour mix (jugo limón) <b>1</b> · Sprite <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d28" data-go="d28">Scotch Lemonade</a></th><td>Directo</td><td>Whisky <b>1½</b> · Triple sec <b>1</b> · Sour mix (jugo limón) <b>1</b> · Sprite <b>Completar</b></td><td>Trago largo</td><td>—</td></tr><tr class="grp s-b"><td colspan="5">Tragos Batidos</td></tr><tr><th scope="row"><a href="#d29" data-go="d29">Gancia Batido</a></th><td>Batido</td><td>Gancia <b>4</b> · Sour mix <b>1</b></td><td>Facetado</td><td>Rodaja de limón</td></tr><tr><th scope="row"><a href="#d30" data-go="d30">Sex On The Beach</a></th><td>Batido</td><td>Vodka <b>1½</b> · Lic durazno <b>1</b> · Jugo de naranja <b>Completar</b> · Granadina <b>Dash</b></td><td>Trago largo</td><td>Rodaja de naranja</td></tr><tr><th scope="row"><a href="#d31" data-go="d31">Primavera</a></th><td>Batido</td><td>Vodka <b>1½</b> · Jugo de naranja <b>1</b> · Jugo de pomelo <b>1</b> · Ananá mix <b>1</b> · Frutilla mix <b>½</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d32" data-go="d32">Pantera Rosa</a></th><td>Batido</td><td>Vodka <b>1½</b> · Piña colada <b>3</b> · Granadina <b>Dash</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d33" data-go="d33">Cielito Lindo</a></th><td>Batido</td><td>Vodka <b>1½</b> · Piña colada <b>3</b> · Blue curaçao <b>Dash</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d34" data-go="d34">Kriptonita</a></th><td>Batido</td><td>Vodka <b>1½</b> · Piña colada <b>3</b> · Lic Menta <b>Dash</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d35" data-go="d35">Orgasmo</a></th><td>Batido</td><td>Vodka <b>1½</b> · Lic durazno <b>1</b> · Piña colada <b>2</b> · Granadina <b>Dash</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d36" data-go="d36">Samantha</a></th><td>Batido</td><td>Vodka <b>1½</b> · Lic Banana <b>1</b> · Piña colada <b>2</b> · Granadina <b>Dash</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d37" data-go="d37">Éxtasis</a></th><td>Batido</td><td>Lic kiwi <b>3 dash</b> · Lic durazno <b>3 dash</b> · Lic Frutilla <b>3 dash</b> · Lic Banana <b>3 dash</b> · Piña colada <b>1</b> · Ananá mix <b>1</b></td><td>Trago largo</td><td>Twist de naranja</td></tr><tr><th scope="row"><a href="#d38" data-go="d38">Chacho</a></th><td>Batido</td><td>Whisky <b>1½</b> · Lic de chocolate <b>2</b> · Lic de huevo <b>1½</b></td><td>Trago largo</td><td>—</td></tr><tr><th scope="row"><a href="#d39" data-go="d39">Alexander</a></th><td>Batido</td><td>Café al cognac <b>2</b> · Lic de cacao <b>1</b> · Almíbar <b>2</b> · Crema batida <b>3 cdas</b> · Nuez moscada <b>Espolvorear</b></td><td>Copa flauta o hurricane</td><td>Polvo de nuez moscada sobre la base y una rama de canela</td></tr><tr class="grp s-f"><td colspan="5">Tragos Frozen</td></tr><tr><th scope="row"><a href="#d40" data-go="d40">Margarita</a></th><td>Frozen</td><td>Tequila <b>2 oz</b> · Triple Sec <b>1 ½ oz</b> · Sour Mix <b>1 ½ oz</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d41" data-go="d41">Margarita Durazno</a></th><td>Frozen</td><td>Tequila <b>1 ½ oz</b> · Lic. Durazno <b>1 oz</b> · Pulpa Durazno <b>2 ½ oz</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d42" data-go="d42">Margarita Blue</a></th><td>Frozen</td><td>Tequila <b>1 ½ oz</b> · Blue Curaçao <b>1 oz</b> · Sour mix <b>2 ½ oz</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d43" data-go="d43">Daiquiri de Frutilla</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Licor Frutilla <b>1 oz</b> · Pulpa de Frutilla <b>2 ½ oz</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d44" data-go="d44">Piña Colada (versión hoja 1)</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Lic. Coco <b>1 oz</b> · Pulpa Ananá <b>2 ½ oz</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d45" data-go="d45">Daiquiri de Anana</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Lic. Ananá <b>1 oz</b> · Pulpa Ananá <b>2 ½ oz</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d46" data-go="d46">Daiquiri Mix</a></th><td>Frozen</td><td>Ron <b>1 oz</b> · Lic. Frutilla <b>1 oz</b> · Lic. Durazno <b>1 oz</b> · Pulpa Frutilla <b>1 oz</b> · Pulpa Durazno <b>1 oz</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d47" data-go="d47">Capoeira</a></th><td>Frozen</td><td>Vodka <b>2 oz</b> · Licor de Cacao <b>1 oz</b> · Leche Condensada <b>ANP</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d48" data-go="d48">Batida Tropical</a></th><td>Frozen</td><td>Vodka <b>2 oz</b> · Licor Café <b>1 oz</b> · Pulpa Ananá <b>2 oz</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d49" data-go="d49">Batida de Platano</a></th><td>Frozen</td><td>Vodka o cachaça <b>2 oz</b> · Lic. Banana <b>1 oz</b> · Pulpa o jarabe Banana <b>1 oz</b> · Leche condensada <b>ANP</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d50" data-go="d50">Batida de Ananá (versión hoja 1)</a></th><td>Frozen</td><td>Vodka/ cachaça <b>2 oz</b> · Pulpa de Ananá <b>1 oz</b> · Licor de Piña <b>1 oz</b> · Leche Conden. <b>ANP</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d51" data-go="d51">Batida de Morango</a></th><td>Frozen</td><td>Vodka <b>2 oz</b> · Lic. Frutilla <b>1 oz</b> · Pulpa Frutilla <b>1 oz</b> · Leche cond. <b>ANP</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d52" data-go="d52">Capeta</a></th><td>Frozen</td><td>Vodka /cachaça <b>2 oz</b> · Pulpa Guaraná <b>1 oz</b> · Canela <b>1 oz</b> · Leche cond. <b>ANP</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d53" data-go="d53">Super Batida</a></th><td>Frozen</td><td>Vodka/cachaça <b>1 oz</b> · Licor de Durazno <b>½ oz</b> · Licor de Frutilla <b>½ oz</b> · Licor Banana <b>½ oz</b> · Licor de Piña <b>½ oz</b> · Pulpas de frutas <b>½ oz c/u</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d54" data-go="d54">Hula-Hula</a></th><td>Frozen</td><td>Vodka <b>2 oz</b> · Piña Colada <b>1 oz</b> · Leche. Cond. <b>ANP</b></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#d55" data-go="d55">Raspberry Daiquiri</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Limón <b>1 dash</b> · Azúcar <b>2 cdas</b> · Puré Frambuesa Main Fusion <b>2 oz</b></td><td>Trago largo</td><td>Rodaja de lima</td></tr><tr><th scope="row"><a href="#d56" data-go="d56">Peach Daiquiri</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Limón <b>1 dash</b> · Azúcar <b>2 cdas</b> · Pulpa Durazno <b>2 oz</b></td><td>Trago largo</td><td>Rodaja de limón</td></tr><tr><th scope="row"><a href="#d57" data-go="d57">Strawberry Daiquiri</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Limón <b>1 dash</b> · Azúcar <b>2 cdas</b> · Pulpa frutilla <b>2 oz</b></td><td>Trago largo</td><td>Frutilla y hoja de menta</td></tr><tr><th scope="row"><a href="#d58" data-go="d58">Basil Daiquiri</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Limón <b>½ oz</b> · Almíbar simple <b>½ oz</b> · Albahaca <b>10 hojas</b></td><td>Copa cóctel</td><td>Zest de limón y hoja de albahaca</td></tr><tr><th scope="row"><a href="#d59" data-go="d59">Passion Fruit Daiquiri</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Limón <b>1 dash</b> · Azúcar <b>2 cdas</b> · Pulpa maracuyá <b>2 oz</b></td><td>Trago largo</td><td>Rodaja de lima</td></tr><tr><th scope="row"><a href="#d60" data-go="d60">Piña Colada (versión hoja 2)</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Leche de coco <b>1 oz</b> · Pulpa ananá <b>2 oz</b> · Azúcar <b>2 cdas</b></td><td>Copa hurricane</td><td>Triángulo de ananá y cereza</td></tr><tr><th scope="row"><a href="#d61" data-go="d61">Colada de frutilla</a></th><td>Frozen</td><td>Ron <b>1 ½ oz</b> · Licor de frutilla Tres Plumas <b>½ oz</b> · Piña colada Tres Plumas <b>1 oz</b> · Pulpa frutilla <b>1 oz</b> · Azúcar <b>2 cdas</b></td><td>Copa hurricane</td><td>Frutilla</td></tr><tr><th scope="row"><a href="#d62" data-go="d62">Batida de Ananá (versión hoja 2)</a></th><td>Frozen</td><td>Cachaça <b>2 oz</b> · Licor de ananá <b>½ oz</b> · Pulpa de ananá <b>½ oz</b> · Leche condensada <b>1 oz</b></td><td>Trago largo</td><td>Triángulo de ananá</td></tr><tr><th scope="row"><a href="#d63" data-go="d63">Batida de coco</a></th><td>Frozen</td><td>Cachaça <b>2 oz</b> · Leche de coco <b>½ oz</b> · Azúcar <b>1 cda</b> · Leche condensada <b>1 oz</b></td><td>Trago largo</td><td>Triángulo de ananá y cereza</td></tr><tr><th scope="row"><a href="#d64" data-go="d64">Batida de frutilla</a></th><td>Frozen</td><td>Cachaça <b>2 oz</b> · Licor de frutilla Tres Plumas <b>½ oz</b> · Pulpa de frutilla <b>½ oz</b> · Leche condensada <b>1 oz</b></td><td>Trago largo</td><td>Frutilla</td></tr></tbody></table></div></div>
+
+<div class="ay" id="resumen-tecnicas"><h3>Resumen de técnicas</h3>
+<div class="tw"><table class="cmp" style="min-width:640px"><thead><tr><th>Sección del original</th><th>Técnica</th><th>Tragos</th><th>Qué dicen tus planillas</th></tr></thead><tbody>
+<tr><th scope="row">Tragos Machacados</th><td>Machacar</td><td>9</td><td>Solo el nombre de la sección.</td></tr>
+<tr><th scope="row">Tragos Directos</th><td>Preparar directo</td><td>20</td><td>Solo el nombre de la sección. «Completar» marca el mixer final.</td></tr>
+<tr><th scope="row">Tragos Batidos</th><td>Batir</td><td>11</td><td>Solo el nombre de la sección.</td></tr>
+<tr><th scope="row">Tragos Frozen</th><td>Licuar con hielo</td><td>25</td><td>Solo el nombre de la sección.</td></tr>
+</tbody></table></div>
+<p class="note">Ayuda de estudio. El paso a paso de cada trago no está en el original.</p></div>
+
+<div class="ay" id="cristaleria"><h3>Cristalería utilizada</h3><div class="glgrid"><div class="gl"><svg class="gi big" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-facetado"/></svg><h5>Facetado</h5><p class="cnt">10 tragos</p><p class="gn">Caipirinha, Caipiroska, Caipirisima, Camparinha, Jaggerinha, Caipigancia, CaipiBu, Caipifruta, Caipicitrica, Gancia Batido</p></div><div class="gl"><svg class="gi big" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-largo"/></svg><h5>Trago largo</h5><p class="cnt">35 tragos</p><p class="gn">Fernet Cola, Whiscola, Cuba libre, Gancia, Gancia pomelo, Gintonic, Tom Collins, John Collins, Gin Rickey, Atomic Green, After sex, Melónball, Blind Melon, Tequila sunrise, Dragón Lady, Destornillador, Sprite Melon, Electric Lemonade, Scotch Lemonade, Sex On The Beach, Primavera, Pantera Rosa, Cielito Lindo, Kriptonita, Orgasmo, Samantha, Éxtasis, Chacho, Raspberry Daiquiri, Peach Daiquiri, Strawberry Daiquiri, Passion Fruit Daiquiri, Batida de Ananá (versión hoja 2), Batida de coco, Batida de frutilla</p></div><div class="gl"><svg class="gi big" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-coctel"/></svg><h5>Copa cóctel</h5><p class="cnt">1 tragos</p><p class="gn">Basil Daiquiri</p></div><div class="gl"><svg class="gi big" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-hurricane"/></svg><h5>Copa hurricane</h5><p class="cnt">2 tragos</p><p class="gn">Piña Colada (versión hoja 2), Colada de frutilla</p></div><div class="gl"><svg class="gi big" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-flauta"/></svg><h5>Copa flauta o hurricane</h5><p class="cnt">1 tragos</p><p class="gn">Alexander</p></div><div class="gl"><svg class="gi big" viewBox="0 0 48 64" aria-hidden="true"><use href="#g-ninguno"/></svg><h5>No indicada en el original</h5><p class="cnt">16 tragos</p><p class="gn">Fuzzy Nevel, Margarita, Margarita Durazno, Margarita Blue, Daiquiri de Frutilla, Piña Colada (versión hoja 1), Daiquiri de Anana, Daiquiri Mix, Capoeira, Batida Tropical, Batida de Platano, Batida de Ananá (versión hoja 1), Batida de Morango, Capeta, Super Batida, Hula-Hula</p></div></div></div>
+
+<div class="ay" id="ingredientes"><h3>Ingredientes y bebidas que tenés que conocer</h3><p class="lead">El número indica en cuántas recetas aparece.</p><div class="icat"><h5>Bebidas base y aperitivos</h5><p class="chips"><span class="ichip">Vodka<em>25</em></span><span class="ichip">Ron<em>14</em></span><span class="ichip">Cachaça<em>8</em></span><span class="ichip">Gin<em>3</em></span><span class="ichip">Whisky<em>4</em></span><span class="ichip">Tequila<em>4</em></span><span class="ichip">Campari<em>1</em></span><span class="ichip">Jagger<em>1</em></span><span class="ichip">Fernet<em>1</em></span><span class="ichip">Gancia<em>4</em></span><span class="ichip">Malibu<em>1</em></span><span class="ichip">Café al cognac<em>1</em></span></p></div><div class="icat"><h5>Licores</h5><p class="chips"><span class="ichip">Blue curaçao<em>4</em></span><span class="ichip">Triple sec<em>3</em></span><span class="ichip">Licor de banana<em>5</em></span><span class="ichip">Licor de melón<em>3</em></span><span class="ichip">Licor de durazno<em>7</em></span><span class="ichip">Licor de menta<em>1</em></span><span class="ichip">Licor de kiwi<em>1</em></span><span class="ichip">Licor de frutilla<em>7</em></span><span class="ichip">Licor de chocolate<em>1</em></span><span class="ichip">Licor de huevo<em>1</em></span><span class="ichip">Licor de cacao<em>2</em></span><span class="ichip">Licor de café<em>1</em></span><span class="ichip">Licor de coco<em>1</em></span><span class="ichip">Licor de ananá<em>2</em></span><span class="ichip">Licor de piña<em>2</em></span></p></div><div class="icat"><h5>Gaseosas, jugos y mezclas</h5><p class="chips"><span class="ichip">Coca cola<em>3</em></span><span class="ichip">Sprite<em>4</em></span><span class="ichip">Soda<em>3</em></span><span class="ichip">Tónica<em>1</em></span><span class="ichip">Sour mix<em>11</em></span><span class="ichip">Jugo de naranja<em>9</em></span><span class="ichip">Jugo de pomelo<em>1</em></span><span class="ichip">Ananá mix<em>2</em></span><span class="ichip">Frutilla mix<em>1</em></span><span class="ichip">Granadina<em>7</em></span><span class="ichip">Piña colada (mezcla)<em>8</em></span><span class="ichip">Destornillador<em>1</em></span></p></div><div class="icat"><h5>Frutas, pulpas y puré</h5><p class="chips"><span class="ichip">Lima verde<em>8</em></span><span class="ichip">Limón<em>7</em></span><span class="ichip">Naranja<em>1</em></span><span class="ichip">Pomelo<em>2</em></span><span class="ichip">Fruta a elección<em>1</em></span><span class="ichip">Pulpa de ananá<em>6</em></span><span class="ichip">Pulpa de durazno<em>3</em></span><span class="ichip">Pulpa de frutilla<em>6</em></span><span class="ichip">Pulpa de maracuyá<em>1</em></span><span class="ichip">Pulpa de guaraná<em>1</em></span><span class="ichip">Pulpa o jarabe de banana<em>1</em></span><span class="ichip">Pulpas de frutas<em>1</em></span><span class="ichip">Puré de frambuesa<em>1</em></span></p></div><div class="icat"><h5>Dulces, lácteos y aromáticos</h5><p class="chips"><span class="ichip">Azúcar<em>16</em></span><span class="ichip">Almíbar<em>11</em></span><span class="ichip">Leche condensada<em>9</em></span><span class="ichip">Leche de coco<em>2</em></span><span class="ichip">Crema batida<em>1</em></span><span class="ichip">Menta<em>7</em></span><span class="ichip">Albahaca<em>1</em></span><span class="ichip">Canela<em>1</em></span><span class="ichip">Nuez moscada<em>1</em></span></p></div></div>
+
+<div class="ay" id="examen"><h3>Preguntas tipo examen</h3><p class="lead">40 preguntas. Pensá la respuesta y después abrila.</p><div class="qctl"><button type="button" id="qall" class="btn">Mostrar todas las respuestas</button></div><h4 class="qcat">Machacados</h4><div class="qs"><details class="q"><summary><span class="qn">1</span>¿Qué lleva una Caipirinha?</summary><p>Lima verde ½ · Azúcar 2 cdas · Almíbar 1 oz · Cachaça 1 ½ oz · Menta (opcional) 5 hojas. Cristalería: Facetado.</p></details><details class="q"><summary><span class="qn">2</span>¿Qué diferencia a la Caipiroska de la Caipirinha?</summary><p>La Caipiroska lleva Vodka 1 ½ oz en lugar de Cachaça 1 ½ oz. El resto es igual.</p></details><details class="q"><summary><span class="qn">3</span>¿Qué dos Caipis no llevan menta?</summary><p>Caipigancia y CaipiBu.</p></details><details class="q"><summary><span class="qn">4</span>¿Cuántas onzas de almíbar llevan los Caipis?</summary><p>1 oz, en los 9 tragos.</p></details><details class="q"><summary><span class="qn">5</span>¿Qué lleva la Caipicitrica?</summary><p>Limón ¼ · Pomelo ¼ · Naranja ¼ · Azúcar 2 cdas · Almíbar 1 oz · Vodka 1 ½ oz · Menta (opcional) 5 hojas.</p></details><details class="q"><summary><span class="qn">6</span>¿Qué lleva la Caipifruta?</summary><p>Fruta a elección ½ · Lima verde ¼ · Azúcar 2 cdas · Almíbar 1 oz · Vodka 1 ½ oz · Menta (opcional) 5 hojas.</p></details></div><h4 class="qcat">Directos</h4><div class="qs"><details class="q"><summary><span class="qn">7</span>¿Qué lleva el Cuba libre y con qué garnish?</summary><p>Ron 1½ · Coca cola Completar · Limón Rodaja. Garnish: Rodaja de limón.</p></details><details class="q"><summary><span class="qn">8</span>¿Qué lleva el Gintonic?</summary><p>Gin 1½ · Sour mix (jugo limón) Dash · Tónica Completar. Cristalería: Trago largo. Garnish: Piel de limón.</p></details><details class="q"><summary><span class="qn">9</span>¿Qué diferencia a Tom Collins de John Collins?</summary><p>Tom Collins usa Gin y John Collins usa Whisky. Tom Collins lleva Piel de limón; John Collins no indica garnish.</p></details><details class="q"><summary><span class="qn">10</span>¿Qué lleva el Gin Rickey?</summary><p>Gin 1½ · Sour mix (jugo limón) 1 · Soda Completar.</p></details><details class="q"><summary><span class="qn">11</span>¿Qué licor lleva Atomic Green?</summary><p>Blue curaçao 1, con Vodka 1½ y Jugo de naranja para completar.</p></details><details class="q"><summary><span class="qn">12</span>¿Qué agrega Blind Melon a Melónball?</summary><p>Granadina (Dash).</p></details><details class="q"><summary><span class="qn">13</span>¿Qué lleva el Tequila sunrise?</summary><p>Tequila 1½ · Jugo de naranja Completar · Granadina Dash. Cristalería: Trago largo. Garnish: Rodaja de naranja.</p></details><details class="q"><summary><span class="qn">14</span>¿Qué lleva Dragón Lady?</summary><p>Ron 1½ · Triple sec 1 · Jugo de naranja Completar · Granadina Dash.</p></details><details class="q"><summary><span class="qn">15</span>¿Qué lleva Electric Lemonade?</summary><p>Vodka 1½ · Blue curaçao 1 · Sour mix (jugo limón) 1 · Sprite Completar (en el original el último ingrediente figura como «Sprote»).</p></details><details class="q"><summary><span class="qn">16</span>¿Qué trago Directo lleva 2 de Gancia?</summary><p>Gancia pomelo: Gancia 2 y Pomelo para completar.</p></details><details class="q"><summary><span class="qn">17</span>¿Qué trago Directo no tiene cristalería indicada?</summary><p>Fuzzy Nevel: Lic Durazno 2 · Jugo de naranja Completar.</p></details></div><h4 class="qcat">Batidos</h4><div class="qs"><details class="q"><summary><span class="qn">18</span>¿Qué lleva el Gancia Batido?</summary><p>Gancia 4 · Sour mix 1. Cristalería: Facetado. Garnish: Rodaja de limón.</p></details><details class="q"><summary><span class="qn">19</span>¿Qué lleva Sex On The Beach?</summary><p>Vodka 1½ · Lic durazno 1 · Jugo de naranja Completar · Granadina Dash. Cristalería: Trago largo. Garnish: Rodaja de naranja.</p></details><details class="q"><summary><span class="qn">20</span>¿Qué Dash lleva cada uno: Pantera Rosa, Cielito Lindo y Kriptonita?</summary><p>Pantera Rosa: Granadina. Cielito Lindo: Blue curaçao. Kriptonita: Lic Menta. Los tres con Vodka 1½ y Piña colada 3.</p></details><details class="q"><summary><span class="qn">21</span>¿Qué diferencia a Orgasmo de Samantha?</summary><p>Orgasmo: Lic durazno 1. Samantha: Lic Banana 1. El resto es igual: Vodka 1½, Piña colada 2 y Granadina Dash.</p></details><details class="q"><summary><span class="qn">22</span>¿Qué lleva el Éxtasis y con qué garnish?</summary><p>Lic kiwi 3 dash · Lic durazno 3 dash · Lic Frutilla 3 dash · Lic Banana 3 dash · Piña colada 1 · Ananá mix 1. Garnish: Twist de naranja.</p></details><details class="q"><summary><span class="qn">23</span>¿Qué lleva el Primavera?</summary><p>Vodka 1½ · Jugo de naranja 1 · Jugo de pomelo 1 · Ananá mix 1 · Frutilla mix ½.</p></details><details class="q"><summary><span class="qn">24</span>¿Qué lleva el Chacho?</summary><p>Whisky 1½ · Lic de chocolate 2 · Lic de huevo 1½.</p></details><details class="q"><summary><span class="qn">25</span>¿Qué lleva el Alexander, en qué copa y con qué garnish?</summary><p>Café al cognac 2 · Lic de cacao 1 · Almíbar 2 · Crema batida 3 cdas · Nuez moscada Espolvorear. Cristalería: Copa flauta o hurricane. Garnish: Polvo de nuez moscada sobre la base y una rama de canela.</p></details></div><h4 class="qcat">Frozen</h4><div class="qs"><details class="q"><summary><span class="qn">26</span>¿Qué lleva la Margarita?</summary><p>Tequila 2 oz · Triple Sec 1 ½ oz · Sour Mix 1 ½ oz.</p></details><details class="q"><summary><span class="qn">27</span>¿Qué lleva la Margarita Blue?</summary><p>Tequila 1 ½ oz · Blue Curaçao 1 oz · Sour mix 2 ½ oz.</p></details><details class="q"><summary><span class="qn">28</span>¿Qué lleva el Daiquiri Mix?</summary><p>Ron 1 oz · Lic. Frutilla 1 oz · Lic. Durazno 1 oz · Pulpa Frutilla 1 oz · Pulpa Durazno 1 oz.</p></details><details class="q"><summary><span class="qn">29</span>¿Qué lleva la Capoeira?</summary><p>Vodka 2 oz · Licor de Cacao 1 oz · Leche Condensada ANP.</p></details><details class="q"><summary><span class="qn">30</span>¿Qué lleva la Super Batida?</summary><p>Vodka/cachaça 1 oz · Licor de Durazno ½ oz · Licor de Frutilla ½ oz · Licor Banana ½ oz · Licor de Piña ½ oz · Pulpas de frutas ½ oz c/u.</p></details><details class="q"><summary><span class="qn">31</span>¿Qué lleva el Hula-Hula?</summary><p>Vodka 2 oz · Piña Colada 1 oz · Leche. Cond. ANP.</p></details><details class="q"><summary><span class="qn">32</span>¿Qué tienen en común Raspberry, Peach, Strawberry y Passion Fruit Daiquiri?</summary><p>Ron 1 ½ oz, Limón 1 dash, Azúcar 2 cdas y 2 oz de puré o pulpa de fruta, en trago largo.</p></details><details class="q"><summary><span class="qn">33</span>¿Qué lleva el Basil Daiquiri?</summary><p>Ron 1 ½ oz · Limón ½ oz · Almíbar simple ½ oz · Albahaca 10 hojas. Cristalería: Copa cóctel. Garnish: Zest de limón y hoja de albahaca.</p></details><details class="q"><summary><span class="qn">34</span>¿Qué lleva la Piña Colada de la hoja 2?</summary><p>Ron 1 ½ oz · Leche de coco 1 oz · Pulpa ananá 2 oz · Azúcar 2 cdas. Cristalería: Copa hurricane. Garnish: Triángulo de ananá y cereza.</p></details><details class="q"><summary><span class="qn">35</span>¿Qué lleva la Batida de coco?</summary><p>Cachaça 2 oz · Leche de coco ½ oz · Azúcar 1 cda · Leche condensada 1 oz. Cristalería: Trago largo. Garnish: Triángulo de ananá y cereza.</p></details><details class="q"><summary><span class="qn">36</span>¿Qué lleva la Colada de frutilla?</summary><p>Ron 1 ½ oz · Licor de frutilla Tres Plumas ½ oz · Piña colada Tres Plumas 1 oz · Pulpa frutilla 1 oz · Azúcar 2 cdas. Cristalería: Copa hurricane. Garnish: Frutilla.</p></details></div><h4 class="qcat">Generales</h4><div class="qs"><details class="q"><summary><span class="qn">37</span>Verdadero o falso: todos los Caipis llevan menta.</summary><p>Falso. Caipigancia y CaipiBu no la llevan.</p></details><details class="q"><summary><span class="qn">38</span>¿Qué significa ANP?</summary><p>El original no lo explica. Aparece junto a Leche condensada en 6 tragos Frozen de la hoja 1.</p></details><details class="q"><summary><span class="qn">39</span>¿Qué tragos llevan Granadina (Dash)?</summary><p>Blind Melon, Tequila sunrise, Dragón Lady, Sex On The Beach, Pantera Rosa, Orgasmo y Samantha.</p></details><details class="q"><summary><span class="qn">40</span>¿En qué cristalería se sirven los Caipis y el Gancia Batido?</summary><p>Facetado.</p></details></div></div>
+</div></section>
+
+<footer><div class="in"><p>Manual de Coctelería · 65 recetas de tus planillas originales · Los recuadros dorados son ayudas de estudio.</p></div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(id){
+    var el = document.getElementById(id); if(!el) return;
+    el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-go]');
+    if(a){ e.preventDefault(); go(a.getAttribute('data-go')); }
+  });
+  var body = document.body;
+  var btns = document.querySelectorAll('.seg button');
+  function setMode(m){
+    if(m==='off') body.removeAttribute('data-study'); else body.setAttribute('data-study', m);
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-mode')===m)); });
+    document.querySelectorAll('.ings.show').forEach(function(x){ x.classList.remove('show'); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); }); });
+  document.querySelectorAll('.ings').forEach(function(x){
+    function t(){ if(body.hasAttribute('data-study')) x.classList.toggle('show'); }
+    x.addEventListener('click', t);
+    x.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); t(); } });
+  });
+  var qa = document.getElementById('qall');
+  if(qa){ qa.addEventListener('click', function(){
+    var qs = document.querySelectorAll('details.q');
+    var open = Array.prototype.some.call(qs, function(q){ return !q.open; });
+    qs.forEach(function(q){ q.open = open; });
+    qa.textContent = open ? 'Ocultar todas las respuestas' : 'Mostrar todas las respuestas';
+  }); }
+  var links = document.querySelectorAll('.navl a'); var secs = [];
+  links.forEach(function(a){ var s = document.getElementById(a.getAttribute('data-go')); if(s) secs.push([a,s]); });
+  function spy(){
+    var y = window.scrollY + 120, cur = null;
+    secs.forEach(function(p){ if(p[1].offsetTop <= y) cur = p[0]; });
+    links.forEach(function(a){ a.classList.toggle('on', a===cur); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+})();
+</script>
